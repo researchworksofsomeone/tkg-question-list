@@ -1,0 +1,145 @@
+{
+ "A_scaling": [
+  {
+   "a": 1.5,
+   "gamma": 0.8,
+   "predicted": 0.13333333333333341,
+   "measured": 0.1503
+  },
+  {
+   "a": 1.5,
+   "gamma": 1.0,
+   "predicted": 0.33333333333333337,
+   "measured": 0.3347
+  },
+  {
+   "a": 1.5,
+   "gamma": 1.3,
+   "predicted": 0.6333333333333334,
+   "measured": 0.6333
+  },
+  {
+   "a": 2.0,
+   "gamma": 0.8,
+   "predicted": 0.30000000000000004,
+   "measured": 0.3002
+  },
+  {
+   "a": 2.0,
+   "gamma": 1.0,
+   "predicted": 0.5,
+   "measured": 0.4999
+  },
+  {
+   "a": 2.0,
+   "gamma": 1.3,
+   "predicted": 0.8,
+   "measured": 0.7999
+  },
+  {
+   "a": 3.0,
+   "gamma": 0.8,
+   "predicted": 0.46666666666666673,
+   "measured": 0.4666
+  },
+  {
+   "a": 3.0,
+   "gamma": 1.0,
+   "predicted": 0.6666666666666667,
+   "measured": 0.6666
+  },
+  {
+   "a": 3.0,
+   "gamma": 1.3,
+   "predicted": 0.9666666666666668,
+   "measured": 0.9665
+  }
+ ],
+ "B_falsification": [
+  {
+   "n": 3,
+   "err_mc": 0.0465,
+   "err_formula": 0.0467,
+   "fine_only": 0.6658,
+   "unfalsified_mc": 0.9971,
+   "unfalsified_formula": 0.9972
+  },
+  {
+   "n": 30,
+   "err_mc": 0.0199,
+   "err_formula": 0.0194,
+   "fine_only": 0.6577,
+   "unfalsified_mc": 0.9698,
+   "unfalsified_formula": 0.9704
+  },
+  {
+   "n": 300,
+   "err_mc": 0.1509,
+   "err_formula": 0.151,
+   "fine_only": 0.5825,
+   "unfalsified_mc": 0.7408,
+   "unfalsified_formula": 0.7408
+  },
+  {
+   "n": 3000,
+   "err_mc": 0.1653,
+   "err_formula": 0.1642,
+   "fine_only": 0.1728,
+   "unfalsified_mc": 0.0502,
+   "unfalsified_formula": 0.0498
+  },
+  {
+   "n": 30000,
+   "err_mc": 0.0,
+   "err_formula": 0.0,
+   "fine_only": 0.0,
+   "unfalsified_mc": 0.0,
+   "unfalsified_formula": 0.0
+  },
+  {
+   "n": 300000,
+   "err_mc": 0.0,
+   "err_formula": 0.0,
+   "fine_only": 0.0,
+   "unfalsified_mc": 0.0,
+   "unfalsified_formula": 0.0
+  }
+ ],
+ "C_diversity": [
+  {
+   "d": 1,
+   "trust_mc": 0.6011,
+   "trust_formula": 0.6,
+   "err_mc": 0.1197,
+   "err_formula": 0.12
+  },
+  {
+   "d": 2,
+   "trust_mc": 0.6813,
+   "trust_formula": 0.6818,
+   "err_mc": 0.0956,
+   "err_formula": 0.0955
+  },
+  {
+   "d": 3,
+   "trust_mc": 0.7536,
+   "trust_formula": 0.7538,
+   "err_mc": 0.0739,
+   "err_formula": 0.0739
+  },
+  {
+   "d": 5,
+   "trust_mc": 0.8624,
+   "trust_formula": 0.862,
+   "err_mc": 0.0417,
+   "err_formula": 0.0414
+  },
+  {
+   "d": 8,
+   "trust_mc": 0.9483,
+   "trust_formula": 0.948,
+   "err_mc": 0.0157,
+   "err_formula": 0.0156
+  }
+ ]
+}

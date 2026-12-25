@@ -1,0 +1,85 @@
+
+logcl orig seeds [0, 1, 2] n=14742 days=31
+  all                            100.0%  with  46.85 without  38.94 gain +7.91 [7.33, 8.48]  share 100%
+  forward                         50.0%  with  48.73 without  40.90 gain +7.82 [7.14, 8.50]  share 49%
+  inverse                         50.0%  with  44.97 without  36.97 gain +7.99 [7.39, 8.59]  share 51%
+  covered                         62.1%  with  56.70 without  43.55 gain +13.16 [12.22, 14.18]  share 103%
+    covered, reverse pair asked   40.2%  with  58.57 without  38.14 gain +20.43 [19.20, 21.84]  share 104%
+    covered, no reverse pair      21.9%  with  53.27 without  53.45 gain -0.18 [-0.92, 0.58]  share -0%
+  uncovered                       37.9%  with  30.68 without  31.38 gain -0.70 [-1.04, -0.39]  share -3%
+
+logcl i18 seeds [0, 1, 2] n=99090 days=34
+  all                            100.0%  with  35.42 without  29.90 gain +5.52 [5.27, 5.78]  share 100%
+  forward                         50.0%  with  37.18 without  31.93 gain +5.25 [5.00, 5.53]  share 48%
+  inverse                         50.0%  with  33.65 without  27.86 gain +5.79 [5.52, 6.07]  share 52%
+  covered                         71.9%  with  40.48 without  32.61 gain +7.87 [7.50, 8.28]  share 103%
+    covered, reverse pair asked   40.0%  with  44.22 without  30.73 gain +13.49 [12.89, 14.20]  share 98%
+    covered, no reverse pair      31.9%  with  35.79 without  34.97 gain +0.83 [0.60, 1.05]  share 5%
+  uncovered                       28.1%  with  22.42 without  22.94 gain -0.52 [-0.67, -0.36]  share -3%
+
+logcl one18 seeds [0] n=86906 days=34
+  all                            100.0%  with  32.65 without  30.91 gain +1.75 [1.50, 1.99]  share 100%
+  forward                         50.0%  with  34.88 without  33.32 gain +1.56 [1.35, 1.79]  share 45%
+  inverse                         50.0%  with  30.42 without  28.49 gain +1.93 [1.62, 2.24]  share 55%
+  covered                         61.1%  with  40.50 without  36.67 gain +3.83 [3.46, 4.21]  share 134%
+    covered, reverse pair asked   18.5%  with  50.42 without  43.42 gain +7.00 [6.20, 7.82]  share 74%
+    covered, no reverse pair      42.6%  with  36.20 without  33.74 gain +2.45 [2.14, 2.78]  share 60%
+  uncovered                       38.9%  with  20.33 without  21.85 gain -1.52 [-1.75, -1.29]  share -34%
+
+retemp orig seeds [2] n=14742 days=31
+  all                            100.0%  with  47.96 without  39.80 gain +8.16 [7.54, 8.86]  share 100%
+  forward                         50.0%  with  50.11 without  41.93 gain +8.18 [7.53, 8.93]  share 50%
+  inverse                         50.0%  with  45.81 without  37.67 gain +8.15 [7.45, 8.91]  share 50%
+  covered                         62.1%  with  59.31 without  45.59 gain +13.72 [12.68, 15.00]  share 104%
+    covered, reverse pair asked   40.2%  with  60.76 without  40.49 gain +20.26 [18.80, 22.07]  share 100%
+    covered, no reverse pair      21.9%  with  56.65 without  54.94 gain +1.72 [0.87, 2.59]  share 5%
+  uncovered                       37.9%  with  29.35 without  30.30 gain -0.94 [-1.41, -0.41]  share -4%
+
+retemp i18 seeds [1, 2] n=99090 days=34
+  all                            100.0%  with  35.68 without  30.56 gain +5.13 [4.90, 5.36]  share 100%
+  forward                         50.0%  with  37.37 without  32.34 gain +5.03 [4.81, 5.26]  share 49%
+  inverse                         50.0%  with  33.99 without  28.77 gain +5.22 [4.98, 5.48]  share 51%
+  covered                         71.9%  with  42.00 without  34.39 gain +7.62 [7.28, 7.99]  share 107%
+    covered, reverse pair asked   40.0%  with  45.83 without  32.92 gain +12.91 [12.31, 13.58]  share 101%
+    covered, no reverse pair      31.9%  with  37.20 without  36.22 gain +0.98 [0.76, 1.20]  share 6%
+  uncovered                       28.1%  with  19.47 without  20.73 gain -1.26 [-1.41, -1.11]  share -7%
+
+retemp i0515 seeds [1, 2] n=92318 days=370
+  all                            100.0%  with  56.19 without  45.10 gain +11.09 [10.80, 11.39]  share 100%
+  forward                         50.0%  with  58.13 without  47.01 gain +11.12 [10.82, 11.43]  share 50%
+  inverse                         50.0%  with  54.25 without  43.19 gain +11.06 [10.76, 11.39]  share 50%
+  covered                         63.5%  with  68.02 without  49.84 gain +18.17 [17.73, 18.65]  share 104%
+    covered, reverse pair asked   44.8%  with  72.68 without  47.38 gain +25.31 [24.65, 25.96]  share 102%
+    covered, no reverse pair      18.7%  with  56.85 without  55.74 gain +1.10 [0.80, 1.40]  share 2%
+  uncovered                       36.5%  with  35.63 without  36.86 gain -1.23 [-1.38, -1.07]  share -4%
+
+retemp gdelt seeds [0] n=610482 days=348
+  all                            100.0%  with  24.94 without  19.90 gain +5.04 [4.89, 5.21]  share 100%
+  forward                         50.0%  with  24.71 without  19.66 gain +5.06 [4.89, 5.22]  share 50%
+  inverse                         50.0%  with  25.17 without  20.14 gain +5.03 [4.87, 5.21]  share 50%
+  covered                         83.0%  with  29.40 without  23.01 gain +6.38 [6.17, 6.61]  share 105%
+    covered, reverse pair asked   42.9%  with  36.46 without  24.18 gain +12.28 [11.87, 12.71]  share 104%
+    covered, no reverse pair      40.1%  with  21.84 without  21.77 gain +0.07 [-0.00, 0.14]  share 1%
+  uncovered                       17.0%  with   3.25 without   4.72 gain -1.47 [-1.54, -1.41]  share -5%
+
+retemp one18 seeds [0, 1] n=86906 days=34
+  all                            100.0%  with  32.12 without  31.36 gain +0.77 [0.65, 0.89]  share 100%
+  forward                         50.0%  with  34.50 without  33.80 gain +0.70 [0.58, 0.82]  share 46%
+  inverse                         50.0%  with  29.75 without  28.91 gain +0.83 [0.70, 0.98]  share 54%
+  covered                         61.1%  with  40.72 without  38.73 gain +1.99 [1.81, 2.19]  share 159%
+    covered, reverse pair asked   18.5%  with  50.12 without  46.13 gain +3.99 [3.47, 4.55]  share 96%
+    covered, no reverse pair      42.6%  with  36.65 without  35.53 gain +1.12 [0.99, 1.25]  share 62%
+  uncovered                       38.9%  with  18.62 without  19.77 gain -1.15 [-1.25, -1.07]  share -59%
+
+logcl orig 2 inference-only: released 47.09, same weights one question 36.81
+logcl i18 1 inference-only: released 35.10, same weights one question 27.24
+logcl i18 2 inference-only: released 35.69, same weights one question 28.63
+logcl one18 0 inference-only: released 32.65, same weights one question 31.48
+retemp orig 2 inference-only: released 47.96, same weights one question 38.59
+retemp i18 1 inference-only: released 35.71, same weights one question 29.17
+retemp i18 2 inference-only: released 35.65, same weights one question 29.25
+retemp i0515 1 inference-only: released 56.45, same weights one question 43.07
+retemp i0515 2 inference-only: released 55.93, same weights one question 42.67
+retemp gdelt 0 inference-only: released 24.94, same weights one question 17.79
+retemp one18 0 inference-only: released 32.25, same weights one question 31.13
+retemp one18 1 inference-only: released 32.00, same weights one question 30.85

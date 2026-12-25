@@ -1,0 +1,14 @@
+[   0.1m] WIKI strict train days 18 questions 146532
+[   1.6m] strict ep 1 loss 5.295 val 68.22
+[   3.0m] strict ep 2 loss 2.791 val 75.44
+[   4.5m] strict ep 3 loss 2.493 val 79.70
+[   6.0m] strict ep 4 loss 2.350 val 81.46
+[   7.5m] strict ep 5 loss 2.307 val 81.61
+[   9.0m] strict ep 6 loss 2.293 val 82.11
+[  10.6m] strict ep 7 loss 2.288 val 82.12
+[  12.2m] strict ep 8 loss 2.284 val 82.13
+[  13.7m] strict ep 9 loss 2.282 val 82.14
+[  15.3m] strict ep 10 loss 2.281 val 82.25
+[  16.9m] strict ep 11 loss 2.277 val 82.20
+[  18.5m] strict ep 12 loss 2.275 val 82.23
+[  19.0m] == WIKI strict valid 82.25 test 82.65

@@ -1,0 +1,27 @@
+[17:13:19 +   0.2m] dyhist_one_released_seed0: start on machine
+[17:13:21 +   0.2m]     DyHist released SMALL seed 0: fresh start
+[17:17:16 +   4.1m]     DyHist released SMALL epoch 0: loss 12.0748, valid MRR not run (their rule), best object 0.00 at epoch -1, measured 3.9 min
+[17:21:28 +   8.3m]     DyHist released SMALL epoch 1: loss 10.0969, valid MRR 33.63 (object 36.67), best object 36.67 at epoch 1, measured 4.2 min
+[17:25:41 +  12.5m]     DyHist released SMALL epoch 2: loss 8.8889, valid MRR 38.07 (object 41.09), best object 41.09 at epoch 2, measured 4.2 min
+[17:29:55 +  16.8m]     DyHist released SMALL epoch 3: loss 8.0540, valid MRR 40.58 (object 43.77), best object 43.77 at epoch 3, measured 4.2 min
+[17:34:10 +  21.0m]     DyHist released SMALL epoch 4: loss 7.6001, valid MRR 42.23 (object 45.36), best object 45.36 at epoch 4, measured 4.2 min
+[17:38:27 +  25.3m]     DyHist released SMALL epoch 5: loss 7.2479, valid MRR 43.63 (object 46.53), best object 46.53 at epoch 5, measured 4.2 min
+[17:42:42 +  29.6m]     DyHist released SMALL epoch 6: loss 6.9742, valid MRR 44.08 (object 47.06), best object 47.06 at epoch 6, measured 4.2 min
+[17:46:58 +  33.8m]     DyHist released SMALL epoch 7: loss 6.7654, valid MRR 44.65 (object 47.71), best object 47.71 at epoch 7, measured 4.2 min
+[17:51:14 +  38.1m]     DyHist released SMALL epoch 8: loss 6.5894, valid MRR 45.08 (object 48.07), best object 48.07 at epoch 8, measured 4.2 min
+[17:55:31 +  42.4m]     DyHist released SMALL epoch 9: loss 6.4104, valid MRR 45.46 (object 48.54), best object 48.54 at epoch 9, measured 4.2 min
+[17:59:46 +  46.6m]     DyHist released SMALL epoch 10: loss 6.2711, valid MRR 45.72 (object 48.89), best object 48.89 at epoch 10, measured 4.2 min
+[18:04:02 +  50.9m]     DyHist released SMALL epoch 11: loss 6.1561, valid MRR 45.75 (object 48.93), best object 48.93 at epoch 11, measured 4.2 min
+[18:08:18 +  55.1m]     DyHist released SMALL epoch 12: loss 6.0491, valid MRR 45.70 (object 48.82), best object 48.93 at epoch 11, measured 4.2 min
+[18:12:32 +  59.4m]     DyHist released SMALL epoch 13: loss 5.9513, valid MRR 45.88 (object 49.00), best object 49.00 at epoch 13, measured 4.2 min
+[18:16:47 +  63.6m]     DyHist released SMALL epoch 14: loss 5.8491, valid MRR 46.03 (object 49.24), best object 49.24 at epoch 14, measured 4.2 min
+[18:21:02 +  67.9m]     DyHist released SMALL epoch 15: loss 5.7811, valid MRR 45.76 (object 48.76), best object 49.24 at epoch 14, measured 4.2 min
+[18:25:16 +  72.1m]     DyHist released SMALL epoch 16: loss 5.6936, valid MRR 46.01 (object 48.93), best object 49.24 at epoch 14, measured 4.2 min
+[18:29:30 +  76.3m]     DyHist released SMALL epoch 17: loss 5.6527, valid MRR 45.88 (object 48.86), best object 49.24 at epoch 14, measured 4.2 min
+[18:33:45 +  80.6m]     DyHist released SMALL epoch 18: loss 5.5441, valid MRR 45.85 (object 48.87), best object 49.24 at epoch 14, measured 4.2 min
+[18:37:58 +  84.8m]     DyHist released SMALL epoch 19: loss 5.4976, valid MRR 45.83 (object 48.83), best object 49.24 at epoch 14, measured 4.2 min
+[18:42:12 +  89.0m]     DyHist released SMALL epoch 20: loss 5.4283, valid MRR 45.87 (object 48.90), best object 49.24 at epoch 14, measured 4.2 min
+[18:46:24 +  93.3m]     DyHist released SMALL epoch 21: loss 5.3682, valid MRR 45.92 (object 48.74), best object 49.24 at epoch 14, measured 4.2 min
+[18:50:37 +  97.5m]     DyHist released SMALL epoch 22: loss 5.3176, valid MRR 46.01 (object 48.85), best object 49.24 at epoch 14, measured 4.2 min
+[18:50:52 +  97.7m]     DyHist released SMALL seed 0: test MRR 44.51 both directions, 47.44 object only (ties half)
+[18:50:53 +  97.7m] dyhist_one_released_seed0: finished and saved

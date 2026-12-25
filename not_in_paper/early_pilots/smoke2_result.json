@@ -1,0 +1,38 @@
+{
+ "positions": 147,
+ "candidates": 141186,
+ "legal": 4612,
+ "log_moves": 45995,
+ "witnessed_G2_patterns": 255,
+ "stats": {
+  "L_G2": {
+   "true legal": 4611,
+   "false legal: target holds own piece": 3203,
+   "false legal: path blocked": 3913,
+   "true illegal": 128725,
+   "false legal: own king left in check": 427,
+   "false legal: symmetry-breaking rule (B_G)": 306,
+   "missed legal (unwitnessed)": 1
+  },
+  "L_G2+clauses": {
+   "true legal": 4611,
+   "true illegal": 136268,
+   "false legal: symmetry-breaking rule (B_G)": 306,
+   "missed legal (unwitnessed)": 1
+  }
+ },
+ "B_G_breakdown_after_clauses": {
+  "pawn double step off its start rank": 227,
+  "castling without the right / through attack": 77,
+  "pawn reaches last rank without promoting": 2
+ },
+ "seconds": 16.8,
+ "L_G2_false_legal": 7849,
+ "L_G2_share_of_false_legal_in_B_G": 0.039,
+ "L_G2_precision": 0.3701,
+ "L_G2_recall": 0.9998,
+ "L_G2+clauses_false_legal": 306,
+ "L_G2+clauses_share_of_false_legal_in_B_G": 1.0,
+ "L_G2+clauses_precision": 0.9378,
+ "L_G2+clauses_recall": 0.9998
+}

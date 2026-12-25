@@ -1,0 +1,6 @@
+ICEWS14 data {'mirrored_relations': {1: (1, 1.0), 4: (5, 0.999), 5: (4, 1.0), 12: (12, 0.999), 17: (17, 0.973), 19: (19, 1.0), 27: (27, 0.995), 114: (106, 1.0), 106: (114, 0.933)}, 'share_of_test_questions': 0.2477275810609144, 'answer_named_by_another_question': 0.9956188389923329}
+one row per event {'mirrored_relations': {}, 'share_of_test_questions': 0.0, 'answer_named_by_another_question': 0.0}
+released wrapper equals the test code: max difference 0.0e+00
+Re-Temp released {'questions': 60, 'scores_that_change': 1.0, 'largest_change_in_sd': 7.53692626953125, 'mrr_with_list': np.float64(51.993994294687816), 'mrr_alone': np.float64(37.276718800994985), 'mrr_others_renamed': np.float64(38.66300125028053), 'verdict': "reads the day's other questions"} 140s
+strict wrapper equals the test code: max difference 0.0e+00
+Re-Temp strict {'questions': 60, 'scores_that_change': 1.0, 'largest_change_in_sd': 1.6368002891540527, 'mrr_with_list': np.float64(47.42379081462633), 'mrr_alone': np.float64(38.48880262067069), 'mrr_others_renamed': np.float64(47.42379081462633), 'verdict': "reads the day's other questions"} 155s

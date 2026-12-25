@@ -1,0 +1,66 @@
+{
+ "G1_square": [
+  {
+   "games": 2,
+   "greedy": 0.2268,
+   "random_mean": 0.1745,
+   "random_games_to_match": 4
+  },
+  {
+   "games": 5,
+   "greedy": 0.383,
+   "random_mean": 0.3006,
+   "random_games_to_match": 10
+  },
+  {
+   "games": 10,
+   "greedy": 0.4924,
+   "random_mean": 0.4206,
+   "random_games_to_match": 20
+  },
+  {
+   "games": 20,
+   "greedy": 0.6101,
+   "random_mean": 0.5416,
+   "random_games_to_match": 40
+  },
+  {
+   "games": 50,
+   "greedy": 0.7489,
+   "random_mean": 0.6942,
+   "random_games_to_match": 100
+  }
+ ],
+ "G2_displacement": [
+  {
+   "games": 2,
+   "greedy": 0.9068,
+   "random_mean": 0.8267,
+   "random_games_to_match": 6
+  },
+  {
+   "games": 5,
+   "greedy": 0.9734,
+   "random_mean": 0.931,
+   "random_games_to_match": 15
+  },
+  {
+   "games": 10,
+   "greedy": 0.9937,
+   "random_mean": 0.9679,
+   "random_games_to_match": 40
+  },
+  {
+   "games": 20,
+   "greedy": 0.9983,
+   "random_mean": 0.9877,
+   "random_games_to_match": null
+  },
+  {
+   "games": 50,
+   "greedy": 0.9985,
+   "random_mean": 0.9949,
+   "random_games_to_match": 300
+  }
+ ]
+}

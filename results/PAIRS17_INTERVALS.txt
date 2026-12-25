@@ -1,0 +1,21 @@
+ICEWS14    DyHist   - CognTKE s2   (45.68) | list +3.86 [3.03, 4.73] | no list -3.44 [-4.21, -2.72]
+ICEWS14    DyHist   - freqdiff s1  (43.92) | list +5.62 [4.90, 6.38] | no list -1.68 [-2.24, -1.10]
+ICEWS14    DyHist   - freqdiff s2  (43.54) | list +6.00 [5.27, 6.77] | no list -1.30 [-1.91, -0.67]
+ICEWS14    DyHist   - freqdiff s3  (44.04) | list +5.50 [4.72, 6.27] | no list -1.80 [-2.47, -1.11]
+ICEWS14    DyHist   - nadex s1     (38.67) | list +10.87 [10.06, 11.66] | no list +3.57 [2.72, 4.42]
+ICEWS14    DyHist   - nadex s2     (38.07) | list +11.47 [10.70, 12.25] | no list +4.17 [3.35, 5.02]
+ICEWS14    DyHist   - nadex s3     (38.48) | list +11.06 [10.22, 11.88] | no list +3.76 [2.90, 4.59]
+GDELT      Re-Temp  - freqdiff s1  (22.86) | list +2.08 [1.81, 2.33] | no list -2.96 [-3.22, -2.73]
+GDELT      Re-Temp  - freqdiff s2  (22.88) | list +2.06 [1.79, 2.31] | no list -2.99 [-3.25, -2.74]
+GDELT      Re-Temp  - freqdiff s3  (22.91) | list +2.04 [1.77, 2.29] | no list -3.01 [-3.27, -2.77]
+GDELT      Re-Temp  - freqdiff s2026 (22.96) | list +1.98 [1.71, 2.24] | no list -3.06 [-3.32, -2.82]
+ICEWS05-15 Re-Temp  - freqdiff s2026 (48.29) | list +7.91 [7.50, 8.33] | no list -3.38 [-3.68, -3.09]
+ICEWS05-15 Re-Temp  - NADEx mean   (41.16) | list +15.04 | no list +3.76 (means only; no per-question NADEx scores saved)
+# Re-Temp and DyHist seed 0. 95% intervals from 5,000 resamples of test days (GDELT: 15-minute steps), same code as PAIRS13.txt. Script: experiments/question_list/pairs17.py
+# Figure 1(a), ICEWS14 test, day 337 of 1..365 = 3 December 2014: 9 Host_a_visit rows, 8 different hosts: Iran, Mauritania, Mexico, North Atlantic Treaty Organization, Portugal, Reuven Rivlin, Sudan, Tajikistan. Question (Joao_Lourenco, Make_a_visit, ?), answer Portugal; its mirror row is (Portugal, Host_a_visit, Joao_Lourenco).
+# Added later: FreqDiff's fourth seed (2026), list models seed 0
+ICEWS14    LogCL    - freqdiff s2026 (44.24) | list +2.24 [1.30, 3.25] | no list -5.22 [-5.93, -4.48]
+ICEWS14    Re-Temp  - freqdiff s2026 (44.24) | list +3.00 [2.23, 3.86] | no list -4.34 [-5.09, -3.61]
+ICEWS14    DyHist   - freqdiff s2026 (44.24) | list +5.30 [4.52, 6.08] | no list -2.00 [-2.54, -1.42]
+ICEWS18    LogCL    - freqdiff s2026 (33.05) | list +2.41 [2.08, 2.74] | no list -3.11 [-3.38, -2.86]
+ICEWS18    Re-Temp  - freqdiff s2026 (33.05) | list +2.57 [2.26, 2.88] | no list -2.43 [-2.71, -2.15]

@@ -1,0 +1,46 @@
+[17:40:44 +   0.2m] logcl_norev18ctrl_released_seed0: start on machine
+[17:40:48 +   0.2m]     LogCL released WIKI seed 0: fresh start
+[17:47:29 +   6.9m]     LogCL released WIKI epoch 0: loss 6.2891, valid MRR not run (their rule), best 0.00 at epoch -1, measured 6.7 min
+[17:54:40 +  14.1m]     LogCL released WIKI epoch 1: loss 5.2311, valid MRR 25.17, best 25.17 at epoch 1, measured 7.2 min
+[18:01:52 +  21.3m]     LogCL released WIKI epoch 2: loss 4.7600, valid MRR 27.76, best 27.76 at epoch 2, measured 7.2 min
+[18:09:05 +  28.5m]     LogCL released WIKI epoch 3: loss 4.5371, valid MRR 29.27, best 29.27 at epoch 3, measured 7.2 min
+[18:16:16 +  35.7m]     LogCL released WIKI epoch 4: loss 4.3976, valid MRR 30.15, best 30.15 at epoch 4, measured 7.1 min
+[18:23:27 +  42.9m]     LogCL released WIKI epoch 5: loss 4.2939, valid MRR 30.89, best 30.89 at epoch 5, measured 7.1 min
+[18:30:38 +  50.1m]     LogCL released WIKI epoch 6: loss 4.2208, valid MRR 31.31, best 31.31 at epoch 6, measured 7.1 min
+[18:37:48 +  57.2m]     LogCL released WIKI epoch 7: loss 4.1496, valid MRR 31.80, best 31.80 at epoch 7, measured 7.1 min
+[18:44:57 +  64.4m]     LogCL released WIKI epoch 8: loss 4.0999, valid MRR 32.15, best 32.15 at epoch 8, measured 7.1 min
+[18:52:06 +  71.5m]     LogCL released WIKI epoch 9: loss 4.0482, valid MRR 32.36, best 32.36 at epoch 9, measured 7.1 min
+[18:59:14 +  78.6m]     LogCL released WIKI epoch 10: loss 4.0100, valid MRR 32.32, best 32.36 at epoch 9, measured 7.1 min
+[19:06:22 +  85.8m]     LogCL released WIKI epoch 11: loss 3.9759, valid MRR 32.63, best 32.63 at epoch 11, measured 7.1 min
+[19:13:31 +  92.9m]     LogCL released WIKI epoch 12: loss 3.9424, valid MRR 32.79, best 32.79 at epoch 12, measured 7.1 min
+[19:20:40 + 100.1m]     LogCL released WIKI epoch 13: loss 3.9156, valid MRR 33.10, best 33.10 at epoch 13, measured 7.1 min
+[19:27:49 + 107.2m]     LogCL released WIKI epoch 14: loss 3.8756, valid MRR 33.10, best 33.10 at epoch 14, measured 7.1 min
+[19:35:00 + 114.4m]     LogCL released WIKI epoch 15: loss 3.8579, valid MRR 33.27, best 33.27 at epoch 15, measured 7.1 min
+[19:42:09 + 121.6m]     LogCL released WIKI epoch 16: loss 3.8286, valid MRR 33.44, best 33.44 at epoch 16, measured 7.1 min
+[19:49:20 + 128.7m]     LogCL released WIKI epoch 17: loss 3.8095, valid MRR 33.50, best 33.50 at epoch 17, measured 7.1 min
+[19:56:29 + 135.9m]     LogCL released WIKI epoch 18: loss 3.7830, valid MRR 33.59, best 33.59 at epoch 18, measured 7.1 min
+[20:03:37 + 143.0m]     LogCL released WIKI epoch 19: loss 3.7688, valid MRR 33.63, best 33.63 at epoch 19, measured 7.1 min
+[20:10:46 + 150.2m]     LogCL released WIKI epoch 20: loss 3.7491, valid MRR 33.82, best 33.82 at epoch 20, measured 7.1 min
+[20:17:55 + 157.3m]     LogCL released WIKI epoch 21: loss 3.7450, valid MRR 33.79, best 33.82 at epoch 20, measured 7.1 min
+[20:24:55 + 164.3m]     LogCL released WIKI epoch 22: loss 3.7184, valid MRR 33.84, best 33.84 at epoch 22, measured 7.0 min
+[20:31:49 + 171.2m]     LogCL released WIKI epoch 23: loss 3.7032, valid MRR 33.95, best 33.95 at epoch 23, measured 6.9 min
+[20:38:42 + 178.1m]     LogCL released WIKI epoch 24: loss 3.6836, valid MRR 33.89, best 33.95 at epoch 23, measured 6.8 min
+[20:45:36 + 185.0m]     LogCL released WIKI epoch 25: loss 3.6731, valid MRR 33.97, best 33.97 at epoch 25, measured 6.9 min
+[20:52:29 + 191.9m]     LogCL released WIKI epoch 26: loss 3.6517, valid MRR 33.85, best 33.97 at epoch 25, measured 6.9 min
+[20:59:22 + 198.8m]     LogCL released WIKI epoch 27: loss 3.6421, valid MRR 33.87, best 33.97 at epoch 25, measured 6.9 min
+[21:06:16 + 205.7m]     LogCL released WIKI epoch 28: loss 3.6256, valid MRR 33.91, best 33.97 at epoch 25, measured 6.9 min
+[21:13:10 + 212.6m]     LogCL released WIKI epoch 29: loss 3.6166, valid MRR 34.02, best 34.02 at epoch 29, measured 6.9 min
+[21:20:02 + 219.5m]     LogCL released WIKI epoch 30: loss 3.6053, valid MRR 34.02, best 34.02 at epoch 29, measured 6.8 min
+[21:26:55 + 226.3m]     LogCL released WIKI epoch 31: loss 3.5896, valid MRR 34.04, best 34.04 at epoch 31, measured 6.8 min
+[21:33:48 + 233.2m]     LogCL released WIKI epoch 32: loss 3.5818, valid MRR 34.10, best 34.10 at epoch 32, measured 6.8 min
+[21:40:41 + 240.1m]     LogCL released WIKI epoch 33: loss 3.5679, valid MRR 34.03, best 34.10 at epoch 32, measured 6.8 min
+[21:47:35 + 247.0m]     LogCL released WIKI epoch 34: loss 3.5614, valid MRR 34.09, best 34.10 at epoch 32, measured 6.9 min
+[21:54:27 + 253.9m]     LogCL released WIKI epoch 35: loss 3.5448, valid MRR 34.14, best 34.14 at epoch 35, measured 6.8 min
+[22:01:20 + 260.7m]     LogCL released WIKI epoch 36: loss 3.5445, valid MRR 34.14, best 34.14 at epoch 36, measured 6.8 min
+[22:08:13 + 267.6m]     LogCL released WIKI epoch 37: loss 3.5312, valid MRR 34.05, best 34.14 at epoch 36, measured 6.9 min
+[22:15:07 + 274.5m]     LogCL released WIKI epoch 38: loss 3.5238, valid MRR 33.96, best 34.14 at epoch 36, measured 6.9 min
+[22:22:01 + 281.4m]     LogCL released WIKI epoch 39: loss 3.5108, valid MRR 34.09, best 34.14 at epoch 36, measured 6.9 min
+[22:28:54 + 288.3m]     LogCL released WIKI epoch 40: loss 3.5052, valid MRR 34.00, best 34.14 at epoch 36, measured 6.8 min
+[22:35:47 + 295.2m]     LogCL released WIKI epoch 41: loss 3.4990, valid MRR 33.97, best 34.14 at epoch 36, measured 6.8 min
+[22:36:47 + 296.2m]     LogCL released WIKI seed 0: test MRR 32.46 (theirs), 32.46 (ties half)
+[22:36:48 + 296.2m] logcl_norev18ctrl_released_seed0: finished and saved

@@ -1,0 +1,210 @@
+{
+ "system_order": [
+  "chess/standard"
+ ],
+ "seeds": {
+  "S": [
+   0,
+   1
+  ],
+  "M": [
+   0
+  ]
+ },
+ "session_hours": 3,
+ "min_minutes_to_start_unit": 1,
+ "idle_wait_min": 1,
+ "disk_need_gb": {
+  "chess": 1,
+  "hydro": 1,
+  "air": 0.1,
+  "chem": 0.1
+ },
+ "chess": {
+  "systems": [
+   "standard"
+  ],
+  "n_games": {
+   "default": 3000,
+   "standard": 3000
+  },
+  "holdout_frac": 0.2,
+  "n_rand_positions": 1500,
+  "n_sel_positions": 200,
+  "max_test_items": 20000,
+  "sizes": [
+   100,
+   300,
+   1000
+  ],
+  "sizes_by_system": {
+   "standard": [
+    100,
+    300,
+    1000
+   ]
+  },
+  "verdict_size": 300,
+  "m_systems": [],
+  "models": {
+   "S": {
+    "d": 32,
+    "L": 1,
+    "heads": 2,
+    "ff": 2
+   },
+   "M": {
+    "d": 48,
+    "L": 2,
+    "heads": 2,
+    "ff": 2
+   }
+  },
+  "train": {
+   "batch": 64,
+   "epochs": 1,
+   "min_steps": 30,
+   "max_steps": {
+    "S": 60,
+    "M": 40
+   },
+   "lr": {
+    "S": 0.002,
+    "M": 0.002
+   }
+  }
+ },
+ "hydro": {
+  "sizes": [
+   6,
+   12,
+   100000
+  ],
+  "verdict_size": 12,
+  "m_systems": [],
+  "n_clusters": 3,
+  "models": {
+   "S": {
+    "hidden": 16,
+    "dropout": 0.1
+   },
+   "M": {
+    "hidden": 24,
+    "dropout": 0.1
+   }
+  },
+  "train": {
+   "batch": 64,
+   "epochs": 1,
+   "min_steps": 20,
+   "max_steps": {
+    "S": 40,
+    "M": 40
+   },
+   "lr": 0.003
+  }
+ },
+ "air": {
+  "m_systems": [],
+  "n_clusters": 3,
+  "models": {
+   "S": {
+    "hidden": 16,
+    "dropout": 0.1
+   },
+   "M": {
+    "hidden": 24,
+    "dropout": 0.1
+   }
+  },
+  "train": {
+   "batch": 64,
+   "epochs": 1,
+   "min_steps": 20,
+   "max_steps": {
+    "S": 40,
+    "M": 40
+   },
+   "lr": 0.003
+  }
+ },
+ "chem": {
+  "max_reactions": {
+   "pool": 3000,
+   "test": 500,
+   "sel": 300
+  },
+  "sizes": [
+   500,
+   1500,
+   1000000
+  ],
+  "verdict_size": 1500,
+  "m_systems": [],
+  "models": {
+   "S": {
+    "d": 32,
+    "L": 1,
+    "heads": 2,
+    "ff": 2
+   },
+   "M": {
+    "d": 48,
+    "L": 1,
+    "heads": 2,
+    "ff": 2
+   }
+  },
+  "max_test_items": 300,
+  "eval_batch": 128,
+  "train": {
+   "batch": 64,
+   "epochs": 1,
+   "min_steps": 30,
+   "max_steps": {
+    "S": 50,
+    "M": 50
+   },
+   "lr": {
+    "S": 0.002,
+    "M": 0.002
+   }
+  }
+ },
+ "smoke": {
+  "steps": {
+   "S": 40,
+   "M": 30
+  },
+  "eval_items": {
+   "chess": 300,
+   "hydro": 2000,
+   "air": 1000,
+   "chem": 60
+  }
+ },
+ "analysis": {
+  "h2_boot": 5,
+  "h2_boot_sweep": 2,
+  "h9_boot": 20,
+  "h1_orders": 3,
+  "h1_max_blocks": 2000
+ },
+ "deletion": {
+  "enabled": false
+ },
+ "curation": {
+  "enabled": false
+ },
+ "candidates": {
+  "enabled": true,
+  "n_boot": 20,
+  "min_items": 30,
+  "collision_draws": 2,
+  "detect_collisions": 3,
+  "holonomy_pairs": 3
+ },
+ "domains": [
+  "chess"
+ ]
+}

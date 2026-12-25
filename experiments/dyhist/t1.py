@@ -1,0 +1,5 @@
+import sys,time;sys.path.insert(0,'work/dyh')
+import dy,torch,numpy as np; torch.set_num_threads(4)
+R=dy.Run(); c=torch.load('checkpoints/dyhist_icews14_5403.pt',map_location='cpu',weights_only=True)['state_dict']; have=set(R.m.state_dict()); print('extra',[k for k in c if k not in have],'missing',[k for k in have if k not in c])
+r=R.m.load_state_dict({k:v for k,v in c.items() if k in have},strict=False); print(r)
+n=int(sys.argv[1]); t=time.time(); o=R.evaluate(days=n); print(n,'days',dy.show(o),'%.0fs'%(time.time()-t),len(o))

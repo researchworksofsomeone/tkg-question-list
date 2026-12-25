@@ -1,0 +1,20 @@
+ICEWS14s         seed 0 | valid strict 46.02 list 53.61 gain +7.60 [6.93, 8.26] | test strict 44.95 list 53.50 gain +8.55 [7.80, 9.35]
+ICEWS14s_one     seed 0 | valid strict 46.68 list 47.50 gain +0.82 [0.43, 1.25] kept 11% | test strict 45.72 list 47.07 gain +1.36 [0.88, 1.90] kept 16%
+ICEWS14s_del     seed 0 | valid strict 44.82 list 53.96 gain +9.15 [8.31, 9.94] kept 120% | test strict 44.06 list 54.03 gain +9.97 [9.02, 10.95] kept 117%
+ICEWS14s         seed 1 | valid strict 45.89 list 53.68 gain +7.79 [7.14, 8.42] | test strict 44.94 list 53.68 gain +8.74 [7.91, 9.61]
+ICEWS14s_one     seed 1 | valid strict 46.35 list 47.16 gain +0.82 [0.47, 1.17] kept 10% | test strict 45.56 list 46.91 gain +1.35 [0.86, 1.91] kept 15%
+ICEWS14s_del     seed 1 | valid strict 44.73 list 54.06 gain +9.34 [8.47, 10.17] kept 120% | test strict 44.11 list 54.13 gain +10.02 [9.05, 11.04] kept 115%
+ICEWS18          seed 0 | valid strict 33.45 list 37.45 gain +4.00 [3.67, 4.35] | test strict 33.08 list 37.39 gain +4.31 [4.05, 4.58]
+ICEWS18_one      seed 0 | valid strict 33.84 list 34.17 gain +0.33 [0.18, 0.48] kept 8% | test strict 33.42 list 33.74 gain +0.32 [0.12, 0.53] kept 7%
+ICEWS18_del      seed 0 | valid strict 32.88 list 37.76 gain +4.88 [4.55, 5.23] kept 122% | test strict 32.43 list 37.83 gain +5.40 [5.10, 5.73] kept 126%
+ICEWS18          seed 1 | valid strict 33.35 list 37.67 gain +4.32 [4.05, 4.61] | test strict 32.98 list 37.72 gain +4.75 [4.46, 5.06]
+ICEWS18_one      seed 1 | valid strict 33.59 list 34.15 gain +0.56 [0.40, 0.72] kept 13% | test strict 33.23 list 33.65 gain +0.42 [0.18, 0.68] kept 9%
+ICEWS18_del      seed 1 | valid strict 32.85 list 37.89 gain +5.04 [4.73, 5.36] kept 117% | test strict 32.34 list 37.85 gain +5.52 [5.23, 5.84] kept 116%
+ICEWS05-15       seed 0 | valid strict 51.75 list 62.08 gain +10.33 [10.02, 10.65] | test strict 51.70 list 62.14 gain +10.44 [10.11, 10.78]
+ICEWS05-15_one   seed 0 | valid strict 52.52 list 54.27 gain +1.76 [1.58, 1.94] kept 17% | test strict 52.43 list 54.04 gain +1.61 [1.41, 1.81] kept 15%
+ICEWS05-15_del   seed 0 | valid strict 50.95 list 62.81 gain +11.85 [11.49, 12.21] kept 115% | test strict 51.13 list 63.23 gain +12.09 [11.73, 12.46] kept 116%
+ICEWS05-15       seed 1 | valid strict 51.60 list 61.99 gain +10.39 [10.08, 10.70] | test strict 51.49 list 62.18 gain +10.69 [10.36, 11.03]
+ICEWS05-15_one   seed 1 | valid strict 52.61 list 54.24 gain +1.63 [1.46, 1.79] kept 16% | test strict 52.50 list 54.00 gain +1.50 [1.32, 1.69] kept 14%
+ICEWS05-15_del   seed 1 | valid strict 50.99 list 62.88 gain +11.89 [11.55, 12.24] kept 114% | test strict 51.05 list 63.47 gain +12.41 [12.05, 12.79] kept 116%
+WIKI             seed 0 | valid strict 82.25 list 82.35 gain +0.10 [0.04, 0.17] | test strict 82.65 list 82.67 gain +0.02 [-0.09, 0.13]
+YAGO             seed 0 | valid strict 86.59 list 86.86 gain +0.27 [0.17, 0.38] | test strict 91.33 list 91.55 gain +0.22 [0.08, 0.35]

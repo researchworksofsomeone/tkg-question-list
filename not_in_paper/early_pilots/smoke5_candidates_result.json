@@ -1,0 +1,50 @@
+{
+ "witness_rank_F2": [
+  {
+   "rank": 4,
+   "flat_coverage": 0.01466275659824047,
+   "derivable": 0.014662756598240467,
+   "pred_derivable": 0.01466275659824047,
+   "acc_closure_learner": 0.5073313782991203,
+   "acc_mlp": 0.5235581622678397,
+   "acc_mlp_sd": 0.10944935628116799
+  },
+  {
+   "rank": 6,
+   "flat_coverage": 0.01466275659824047,
+   "derivable": 0.06158357771260996,
+   "pred_derivable": 0.06158357771260997,
+   "acc_closure_learner": 0.5307917888563051,
+   "acc_mlp": 0.5112414467253177,
+   "acc_mlp_sd": 0.034029671680311145
+  },
+  {
+   "rank": 8,
+   "flat_coverage": 0.01466275659824047,
+   "derivable": 0.24926686217008792,
+   "pred_derivable": 0.24926686217008798,
+   "acc_closure_learner": 0.6246334310850441,
+   "acc_mlp": 0.49956011730205274,
+   "acc_mlp_sd": 0.006618844770968115
+  },
+  {
+   "rank": 10,
+   "flat_coverage": 0.01466275659824047,
+   "derivable": 1.0,
+   "pred_derivable": 1.0,
+   "acc_closure_learner": 1.0,
+   "acc_mlp": 0.4996089931573803,
+   "acc_mlp_sd": 0.006095977254220469
+  }
+ ],
+ "tropical_bottleneck": {
+  "queries": 3000,
+  "spearman_tropical": 0.9999891364432374,
+  "spearman_mean_frequency": 0.9982542873615873,
+  "ratio_min": 0.4183255496301401,
+  "ratio_median": 0.6931446266248193,
+  "ratio_max": 1.3413144365063912,
+  "log10_rmse_tropical": 0.16177875233689848,
+  "log10_rmse_mean_frequency": 1.0014480143460114
+ }
+}

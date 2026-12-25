@@ -1,0 +1,6 @@
+retemp rows 350 focal 20 | repeat run max log-prob change 0.00e+00, top answer changed for 0% | other questions replaced: max prob change, share of top-1 changed max log-prob change 6.06e-03, top answer changed for 0%
+   control arm without the list: max log-prob change 0.00e+00, top answer changed for 0%
+dimnet rows 350 focal 20 | repeat run max log-prob change 0.00e+00, top answer changed for 0% | other questions replaced: max prob change, share of top-1 changed max log-prob change 2.40e+00, top answer changed for 60%
+   control arm without the list: max log-prob change 0.00e+00, top answer changed for 0%
+logcl rows 350 focal 20 | repeat run max log-prob change 0.00e+00, top answer changed for 0% | other questions replaced max log-prob change 2.67e-02, top answer changed for 95%
+   control arm without the list: max log-prob change 0.00e+00, top answer changed for 0%

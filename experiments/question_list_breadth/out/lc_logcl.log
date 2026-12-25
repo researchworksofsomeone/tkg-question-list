@@ -1,0 +1,36 @@
+./data/ICEWS14
+# Sanity Check:  entities: 7128
+# Sanity Check:  relations: 230
+# Sanity Check:  edges: 74845
+# Sanity Check:  ave node num : 226.654605, ave rel num : 92.960526, snapshots num: 0304, max edges num: 0389, min edges num: 0093, max union rate: 1.0000, min union rate: 1.0000
+# Sanity Check:  ave node num : 242.866667, ave rel num : 100.400000, snapshots num: 0030, max edges num: 0398, min edges num: 0159, max union rate: 1.0000, min union rate: 1.0000
+# Sanity Check:  ave node num : 219.677419, ave rel num : 91.935484, snapshots num: 0031, max edges num: 0357, min edges num: 0112, max union rate: 1.0000, min union rate: 1.0000
+# Sanity Check:  ave node num : 242.866667, ave rel num : 100.400000, snapshots num: 0030, max edges num: 0398, min edges num: 0159, max union rate: 1.0000, min union rate: 1.0000
+# Sanity Check:  ave node num : 219.677419, ave rel num : 91.935484, snapshots num: 0031, max edges num: 0357, min edges num: 0112, max union rate: 1.0000, min union rate: 1.0000
+# Sanity Check:  ave node num : 242.866667, ave rel num : 100.400000, snapshots num: 0030, max edges num: 0398, min edges num: 0159, max union rate: 1.0000, min union rate: 1.0000
+# Sanity Check:  ave node num : 219.677419, ave rel num : 91.935484, snapshots num: 0031, max edges num: 0357, min edges num: 0112, max union rate: 1.0000, min union rate: 1.0000
+use layer :uvrgcn
+activate function: <function rrelu at 0x7f5e859dde40>
+activate function: <function rrelu at 0x7f5e859dde40>
+use layer :uvrgcn
+activate function: <function rrelu at 0x7f5e859dde40>
+activate function: <function rrelu at 0x7f5e859dde40>
+LogCL released {'questions': 60, 'scores_that_change': 1.0, 'largest_change_in_sd': 6.9747700691223145, 'mrr_with_list': np.float64(54.000721414891295), 'mrr_alone': np.float64(40.11439863897495), 'mrr_others_renamed': np.float64(35.5502436733999), 'verdict': "reads the day's other questions"} 408s
+./data/ICEWS14
+# Sanity Check:  entities: 7128
+# Sanity Check:  relations: 230
+# Sanity Check:  edges: 74845
+# Sanity Check:  ave node num : 226.654605, ave rel num : 92.960526, snapshots num: 0304, max edges num: 0389, min edges num: 0093, max union rate: 1.0000, min union rate: 1.0000
+# Sanity Check:  ave node num : 242.866667, ave rel num : 100.400000, snapshots num: 0030, max edges num: 0398, min edges num: 0159, max union rate: 1.0000, min union rate: 1.0000
+# Sanity Check:  ave node num : 219.677419, ave rel num : 91.935484, snapshots num: 0031, max edges num: 0357, min edges num: 0112, max union rate: 1.0000, min union rate: 1.0000
+# Sanity Check:  ave node num : 242.866667, ave rel num : 100.400000, snapshots num: 0030, max edges num: 0398, min edges num: 0159, max union rate: 1.0000, min union rate: 1.0000
+# Sanity Check:  ave node num : 219.677419, ave rel num : 91.935484, snapshots num: 0031, max edges num: 0357, min edges num: 0112, max union rate: 1.0000, min union rate: 1.0000
+# Sanity Check:  ave node num : 242.866667, ave rel num : 100.400000, snapshots num: 0030, max edges num: 0398, min edges num: 0159, max union rate: 1.0000, min union rate: 1.0000
+# Sanity Check:  ave node num : 219.677419, ave rel num : 91.935484, snapshots num: 0031, max edges num: 0357, min edges num: 0112, max union rate: 1.0000, min union rate: 1.0000
+use layer :uvrgcn
+activate function: <function rrelu at 0x7f5e859dde40>
+activate function: <function rrelu at 0x7f5e859dde40>
+use layer :uvrgcn
+activate function: <function rrelu at 0x7f5e859dde40>
+activate function: <function rrelu at 0x7f5e859dde40>
+LogCL strict {'questions': 60, 'scores_that_change': 0.0, 'largest_change_in_sd': 2.384185791015625e-06, 'mrr_with_list': np.float64(44.7919184533208), 'mrr_alone': np.float64(44.7919184533208), 'mrr_others_renamed': np.float64(44.7919184533208), 'verdict': 'no dependence found: scores do not change'} 409s

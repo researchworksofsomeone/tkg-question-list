@@ -1,0 +1,36 @@
+[18:49:59 +   0.2m] logcl_norev18_released_seed0: start on machine
+[18:50:06 +   0.3m]     LogCL released YAGO seed 0: resumed at epoch 4, day 1
+[18:57:07 +   7.3m]     LogCL released YAGO epoch 4: loss 4.5102, valid MRR 28.84, best 28.84 at epoch 4, measured 7.0 min
+[19:04:13 +  14.4m]     LogCL released YAGO epoch 5: loss 4.4200, valid MRR 29.34, best 29.34 at epoch 5, measured 7.1 min
+[19:11:19 +  21.5m]     LogCL released YAGO epoch 6: loss 4.3580, valid MRR 29.87, best 29.87 at epoch 6, measured 7.0 min
+[19:18:25 +  28.6m]     LogCL released YAGO epoch 7: loss 4.3014, valid MRR 30.33, best 30.33 at epoch 7, measured 7.0 min
+[19:25:32 +  35.7m]     LogCL released YAGO epoch 8: loss 4.2439, valid MRR 30.49, best 30.49 at epoch 8, measured 7.1 min
+[19:32:37 +  42.8m]     LogCL released YAGO epoch 9: loss 4.2143, valid MRR 30.57, best 30.57 at epoch 9, measured 7.0 min
+[19:39:42 +  49.9m]     LogCL released YAGO epoch 10: loss 4.1748, valid MRR 30.86, best 30.86 at epoch 10, measured 7.0 min
+[19:46:47 +  57.0m]     LogCL released YAGO epoch 11: loss 4.1393, valid MRR 30.99, best 30.99 at epoch 11, measured 7.0 min
+[19:53:51 +  64.0m]     LogCL released YAGO epoch 12: loss 4.0992, valid MRR 31.18, best 31.18 at epoch 12, measured 7.0 min
+[20:00:56 +  71.1m]     LogCL released YAGO epoch 13: loss 4.0993, valid MRR 31.20, best 31.20 at epoch 13, measured 7.0 min
+[20:08:00 +  78.2m]     LogCL released YAGO epoch 14: loss 4.0582, valid MRR 31.45, best 31.45 at epoch 14, measured 7.0 min
+[20:15:04 +  85.3m]     LogCL released YAGO epoch 15: loss 4.0338, valid MRR 31.40, best 31.45 at epoch 14, measured 7.0 min
+[20:22:05 +  92.3m]     LogCL released YAGO epoch 16: loss 4.0116, valid MRR 31.41, best 31.45 at epoch 14, measured 7.0 min
+[20:29:07 +  99.3m]     LogCL released YAGO epoch 17: loss 3.9871, valid MRR 31.57, best 31.57 at epoch 17, measured 7.0 min
+[20:36:19 + 106.5m]     LogCL released YAGO epoch 18: loss 3.9656, valid MRR 31.59, best 31.59 at epoch 18, measured 7.2 min
+[20:43:16 + 113.4m]     LogCL released YAGO epoch 19: loss 3.9447, valid MRR 31.64, best 31.64 at epoch 19, measured 6.9 min
+[20:50:08 + 120.3m]     LogCL released YAGO epoch 20: loss 3.9320, valid MRR 31.60, best 31.64 at epoch 19, measured 6.8 min
+[20:56:58 + 127.1m]     LogCL released YAGO epoch 21: loss 3.9156, valid MRR 31.48, best 31.64 at epoch 19, measured 6.8 min
+[21:03:46 + 134.0m]     LogCL released YAGO epoch 22: loss 3.8942, valid MRR 31.71, best 31.71 at epoch 22, measured 6.8 min
+[21:10:32 + 140.7m]     LogCL released YAGO epoch 23: loss 3.8799, valid MRR 31.73, best 31.73 at epoch 23, measured 6.7 min
+[21:17:19 + 147.5m]     LogCL released YAGO epoch 24: loss 3.8636, valid MRR 31.71, best 31.73 at epoch 23, measured 6.7 min
+[21:24:10 + 154.4m]     LogCL released YAGO epoch 25: loss 3.8498, valid MRR 31.64, best 31.73 at epoch 23, measured 6.8 min
+[21:30:58 + 161.2m]     LogCL released YAGO epoch 26: loss 3.8352, valid MRR 31.76, best 31.76 at epoch 26, measured 6.8 min
+[21:37:47 + 168.0m]     LogCL released YAGO epoch 27: loss 3.8260, valid MRR 31.66, best 31.76 at epoch 26, measured 6.8 min
+[21:44:34 + 174.8m]     LogCL released YAGO epoch 28: loss 3.8110, valid MRR 31.71, best 31.76 at epoch 26, measured 6.7 min
+[21:51:20 + 181.5m]     LogCL released YAGO epoch 29: loss 3.7982, valid MRR 31.72, best 31.76 at epoch 26, measured 6.7 min
+[21:58:07 + 188.3m]     LogCL released YAGO epoch 30: loss 3.7897, valid MRR 31.80, best 31.80 at epoch 30, measured 6.7 min
+[22:04:55 + 195.1m]     LogCL released YAGO epoch 31: loss 3.7752, valid MRR 31.72, best 31.80 at epoch 30, measured 6.7 min
+[22:11:43 + 201.9m]     LogCL released YAGO epoch 32: loss 3.7629, valid MRR 31.72, best 31.80 at epoch 30, measured 6.7 min
+[22:18:31 + 208.7m]     LogCL released YAGO epoch 33: loss 3.7629, valid MRR 31.78, best 31.80 at epoch 30, measured 6.7 min
+[22:25:19 + 215.5m]     LogCL released YAGO epoch 34: loss 3.7534, valid MRR 31.76, best 31.80 at epoch 30, measured 6.8 min
+[22:32:08 + 222.3m]     LogCL released YAGO epoch 35: loss 3.7404, valid MRR 31.76, best 31.80 at epoch 30, measured 6.8 min
+[22:33:09 + 223.3m]     LogCL released YAGO seed 0: test MRR 30.23 (theirs), 30.23 (ties half)
+[22:33:11 + 223.4m] logcl_norev18_released_seed0: finished and saved

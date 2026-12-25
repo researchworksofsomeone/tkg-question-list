@@ -1,0 +1,14 @@
+[   0.1m] WIKI indep train days 18 questions 146532
+[   3.5m] indep ep 1 loss 4.001 val 75.31
+[   6.8m] indep ep 2 loss 2.399 val 81.36
+[  10.5m] indep ep 3 loss 2.283 val 81.96
+[  13.9m] indep ep 4 loss 2.265 val 82.16
+[  17.3m] indep ep 5 loss 2.254 val 82.23
+[  20.9m] indep ep 6 loss 2.251 val 82.26
+[  24.3m] indep ep 7 loss 2.244 val 82.25
+[  27.6m] indep ep 8 loss 2.241 val 82.30
+[  31.2m] indep ep 9 loss 2.241 val 82.30
+[  34.8m] indep ep 10 loss 2.236 val 82.22
+[  38.3m] indep ep 11 loss 2.240 val 82.35
+[  41.6m] indep ep 12 loss 2.234 val 81.54
+[  42.8m] == WIKI indep valid 82.35 test 82.67

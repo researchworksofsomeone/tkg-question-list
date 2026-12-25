@@ -1,0 +1,13 @@
+# Python 3.10 or newer. Checked with Python 3.13, torch 2.16, numpy 2.5, lightgbm 4.7 and marimo 0.26.
+numpy
+scipy
+pandas
+torch
+lightgbm>=4.0
+tqdm
+marimo
+matplotlib
+nbformat
+nbclient
+ipykernel
+huggingface_hub>=1.5

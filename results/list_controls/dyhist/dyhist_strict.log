@@ -1,0 +1,26 @@
+[13:23:05 +   0.2m] LogCL code at /kaggle/working/ex_work/LogCL (commit 0c0f5536c9)
+[13:23:05 +   0.2m] DyHist code at /kaggle/working/ex_work/DyHist (commit 614650d140)
+[13:23:05 +   0.2m] dyhist_orig_strict_seed0: start on machine
+[13:23:07 +   0.2m]     DyHist strict ICEWS14 seed 0: fresh start
+[13:27:18 +   4.4m]     DyHist strict ICEWS14 epoch 0: loss 12.2178, valid MRR not run (their rule), best object 0.00 at epoch -1, measured 4.2 min
+[13:31:48 +   8.9m]     DyHist strict ICEWS14 epoch 1: loss 10.2828, valid MRR 33.76 (object 36.13), best object 36.13 at epoch 1, measured 4.5 min
+[13:36:17 +  13.4m]     DyHist strict ICEWS14 epoch 2: loss 9.0133, valid MRR 37.99 (object 40.33), best object 40.33 at epoch 2, measured 4.4 min
+[13:40:47 +  17.9m]     DyHist strict ICEWS14 epoch 3: loss 8.2176, valid MRR 40.16 (object 42.57), best object 42.57 at epoch 3, measured 4.5 min
+[13:45:15 +  22.3m]     DyHist strict ICEWS14 epoch 4: loss 7.7289, valid MRR 41.66 (object 44.12), best object 44.12 at epoch 4, measured 4.4 min
+[13:49:41 +  26.8m]     DyHist strict ICEWS14 epoch 5: loss 7.3867, valid MRR 42.56 (object 44.85), best object 44.85 at epoch 5, measured 4.4 min
+[13:54:08 +  31.2m]     DyHist strict ICEWS14 epoch 6: loss 7.1383, valid MRR 43.32 (object 45.76), best object 45.76 at epoch 6, measured 4.4 min
+[13:58:37 +  35.7m]     DyHist strict ICEWS14 epoch 7: loss 6.9206, valid MRR 43.77 (object 46.23), best object 46.23 at epoch 7, measured 4.4 min
+[14:03:05 +  40.2m]     DyHist strict ICEWS14 epoch 8: loss 6.7504, valid MRR 44.16 (object 46.57), best object 46.57 at epoch 8, measured 4.4 min
+[14:07:33 +  44.6m]     DyHist strict ICEWS14 epoch 9: loss 6.5803, valid MRR 44.18 (object 46.59), best object 46.59 at epoch 9, measured 4.4 min
+[14:12:08 +  49.2m]     DyHist strict ICEWS14 epoch 10: loss 6.4710, valid MRR 44.36 (object 46.81), best object 46.81 at epoch 10, measured 4.5 min
+[14:16:40 +  53.8m]     DyHist strict ICEWS14 epoch 11: loss 6.3133, valid MRR 44.50 (object 46.87), best object 46.87 at epoch 11, measured 4.5 min
+[14:21:16 +  58.3m]     DyHist strict ICEWS14 epoch 12: loss 6.2475, valid MRR 44.33 (object 46.66), best object 46.87 at epoch 11, measured 4.6 min
+[14:25:45 +  62.8m]     DyHist strict ICEWS14 epoch 13: loss 6.1273, valid MRR 44.35 (object 46.71), best object 46.87 at epoch 11, measured 4.4 min
+[14:30:15 +  67.3m]     DyHist strict ICEWS14 epoch 14: loss 6.0521, valid MRR 44.23 (object 46.47), best object 46.87 at epoch 11, measured 4.5 min
+[14:34:49 +  71.9m]     DyHist strict ICEWS14 epoch 15: loss 5.9615, valid MRR 44.12 (object 46.51), best object 46.87 at epoch 11, measured 4.5 min
+[14:39:23 +  76.5m]     DyHist strict ICEWS14 epoch 16: loss 5.8915, valid MRR 43.83 (object 46.06), best object 46.87 at epoch 11, measured 4.5 min
+[14:43:55 +  81.0m]     DyHist strict ICEWS14 epoch 17: loss 5.8056, valid MRR 43.92 (object 46.21), best object 46.87 at epoch 11, measured 4.5 min
+[14:48:27 +  85.5m]     DyHist strict ICEWS14 epoch 18: loss 5.7453, valid MRR 43.87 (object 46.04), best object 46.87 at epoch 11, measured 4.5 min
+[14:52:59 +  90.1m]     DyHist strict ICEWS14 epoch 19: loss 5.6606, valid MRR 43.88 (object 46.18), best object 46.87 at epoch 11, measured 4.5 min
+[14:53:15 +  90.3m]     DyHist strict ICEWS14 seed 0: test MRR 42.24 both directions, 44.53 object only (ties half)
+[14:53:16 +  90.3m] dyhist_orig_strict_seed0: finished and saved

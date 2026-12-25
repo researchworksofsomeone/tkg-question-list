@@ -1,0 +1,54 @@
+device: cpu | torch 2.15.0+cu132 | smoke test
+[18:41:46 +   0.0m] bucket (test folder) from environment: OK - write, list (listed), read-back and delete all worked
+[18:41:46 +   0.0m] ICEWS14_seed1: start on vm-1758
+[18:41:47 +   0.0m]   ICEWS14: 7128 entities, 230 relations, 365 time steps; name groups 3105, roles 407; T0=126, first valid/test step 304; 14 arms
+ev_lib:830: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+[18:41:51 +   0.1m]     ComplEx epoch 1/20: loss 180.6 (3s)
+[18:42:23 +   0.6m]     ComplEx epoch 11/20: loss 53.3 (36s)
+[18:42:52 +   1.1m]     ComplEx epoch 20/20: loss 50.7 (65s)
+[18:42:59 +   1.2m]     graph forecaster epoch 1/1: loss 6.945 (6s)
+[18:42:59 +   1.2m]     ICEWS14 step 0/365 (0s)
+[18:42:59 +   1.2m]     ICEWS14 step 50/365 (0s)
+[18:42:59 +   1.2m]     ICEWS14 step 100/365 (0s)
+[18:43:16 +   1.5m]     ICEWS14 step 150/365 (17s)
+[18:43:33 +   1.8m]     ComplEx epoch 1/20: loss 237.3 (3s)
+[18:44:15 +   2.5m]     ComplEx epoch 11/20: loss 81.5 (45s)
+[18:44:58 +   3.2m]     ComplEx epoch 20/20: loss 77.5 (89s)
+[18:45:08 +   3.4m]     graph forecaster epoch 1/1: loss 6.136 (10s)
+[18:45:31 +   3.8m]     ICEWS14 step 200/365 (153s)
+[18:45:45 +   4.0m]     ComplEx epoch 1/20: loss 281.8 (5s)
+[18:46:36 +   4.8m]     ComplEx epoch 11/20: loss 107.6 (56s)
+[18:47:28 +   5.7m]     ComplEx epoch 20/20: loss 102.5 (108s)
+[18:47:39 +   5.9m]     graph forecaster epoch 1/1: loss 5.655 (12s)
+[18:48:02 +   6.3m]     ICEWS14 step 250/365 (304s)
+[18:48:14 +   6.5m]     ComplEx epoch 1/20: loss 338.5 (6s)
+[18:49:16 +   7.5m]     ComplEx epoch 11/20: loss 136.8 (67s)
+[18:50:14 +   8.5m]     ComplEx epoch 20/20: loss 130.5 (125s)
+[18:50:29 +   8.7m]     graph forecaster epoch 1/1: loss 5.302 (15s)
+[18:51:02 +   9.3m]     ICEWS14 step 300/365 (483s)
+[18:51:32 +   9.8m]   stale cells (trained before T0): neural columns for 89908 training questions in 22s
+[18:51:50 +  10.1m]     graph forecaster epoch 1/1: loss 4.988 (19s)
+[18:51:58 +  10.2m]     ComplEx epoch 1/20: loss 386.8 (8s)
+[18:53:15 +  11.5m]     ComplEx epoch 11/20: loss 169.5 (85s)
+[18:54:21 +  12.6m]     ComplEx epoch 20/20: loss 161.9 (150s)
+[18:54:45 +  13.0m]   refreshed cells (trained on every fact before the first test step): neural columns for 89908 training questions in 24s
+[18:54:45 +  13.0m]   arbiter rows: 89908 questions, 20901651 candidate rows, 1.40 GB
+[19:01:02 +  19.3m]     arm full: fitted in 376s
+[19:06:40 +  24.9m]     arm no_neural: fitted in 339s
+[19:12:34 +  30.8m]     arm no_graph_cell: fitted in 354s
+[19:18:13 +  36.5m]     arm no_complex_cell: fitted in 339s
+[19:23:44 +  42.0m]     arm no_name_cells: fitted in 331s
+[19:29:16 +  47.5m]     arm no_two_hop: fitted in 332s
+[19:34:51 +  53.1m]     arm no_rule_cells: fitted in 335s
+[19:40:29 +  58.7m]     arm no_recency: fitted in 338s
+[19:45:56 +  64.2m]     arm no_popularity: fitted in 327s
+[19:49:49 +  68.1m]     arm cells_only_recurrency: fitted in 232s
+[19:54:43 +  73.0m]     arm neural_only: fitted in 295s
+[20:00:04 +  78.3m]     arm structure_only: fitted in 321s
+[20:05:52 +  84.1m]     arm no_crossfit_stale: fitted in 347s
+[20:11:01 +  89.3m]     arm no_crossfit_insample: fitted in 309s
+[20:11:01 +  89.3m]   arbiters ready at step 304: 14 fitted on 89908 questions, 0 loaded from the bucket
+[20:17:33 +  95.8m]     ICEWS14 step 350/365 (5674s)
+[20:18:57 +  97.2m] ICEWS14_seed1: test MRR full 47.33, no_neural 47.07, no_graph_cell 47.13, no_complex_cell 47.41, no_name_cells 46.39, no_two_hop 47.20, no_rule_cells 47.23, no_recency 46.06, no_popularity 47.12, cells_only_recurrency 43.93, neural_only 36.53, structure_only 46.01, no_crossfit_stale 47.18, no_crossfit_insample 36.19
+rc=0

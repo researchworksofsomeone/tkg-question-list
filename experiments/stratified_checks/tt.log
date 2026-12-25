@@ -1,0 +1,23 @@
+./data/ICEWS14
+# Sanity Check:  entities: 7128
+# Sanity Check:  relations: 230
+# Sanity Check:  edges: 74845
+# Sanity Check:  ave node num : 226.654605, ave rel num : 92.960526, snapshots num: 0304, max edges num: 0389, min edges num: 0093, max union rate: 1.0000, min union rate: 1.0000
+# Sanity Check:  ave node num : 242.866667, ave rel num : 100.400000, snapshots num: 0030, max edges num: 0398, min edges num: 0159, max union rate: 1.0000, min union rate: 1.0000
+# Sanity Check:  ave node num : 219.677419, ave rel num : 91.935484, snapshots num: 0031, max edges num: 0357, min edges num: 0112, max union rate: 1.0000, min union rate: 1.0000
+# Sanity Check:  ave node num : 242.866667, ave rel num : 100.400000, snapshots num: 0030, max edges num: 0398, min edges num: 0159, max union rate: 1.0000, min union rate: 1.0000
+# Sanity Check:  ave node num : 219.677419, ave rel num : 91.935484, snapshots num: 0031, max edges num: 0357, min edges num: 0112, max union rate: 1.0000, min union rate: 1.0000
+# Sanity Check:  ave node num : 242.866667, ave rel num : 100.400000, snapshots num: 0030, max edges num: 0398, min edges num: 0159, max union rate: 1.0000, min union rate: 1.0000
+# Sanity Check:  ave node num : 219.677419, ave rel num : 91.935484, snapshots num: 0031, max edges num: 0357, min edges num: 0112, max union rate: 1.0000, min union rate: 1.0000
+use layer :uvrgcn
+activate function: <function rrelu at 0x7f2cdbf0d620>
+activate function: <function rrelu at 0x7f2cdbf0d620>
+use layer :uvrgcn
+activate function: <function rrelu at 0x7f2cdbf0d620>
+activate function: <function rrelu at 0x7f2cdbf0d620>
+released  MRR 46.47 | nine 56.12 others 43.29 | 59s
+aligned   MRR 46.14 | nine 56.09 others 42.87 | 68s
+nine      MRR 34.17 | nine 7.10 others 43.08 | 71s
+placebo   MRR 45.82 | nine 56.17 others 42.41 | 80s
+shuffled  MRR 32.15 | nine 4.68 others 41.19 | 102s
+strict    MRR 36.20 | nine 19.89 others 41.57 | 294s

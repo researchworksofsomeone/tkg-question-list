@@ -1,0 +1,28 @@
+logcl orig 0 46.47 / 39.02 +7.45 [6.76, 8.11]
+logcl orig 1 46.97 / 39.28 +7.69 [7.07, 8.34]
+logcl orig 2 47.09 / 38.52 +8.58 [7.84, 9.35]
+  3 seeds: with 46.85±0.33 without 38.94±0.39 gain +7.91 [7.33, 8.48] gains sd 0.59
+logcl i18 0 35.46 / 29.93 +5.53 [5.23, 5.84]
+logcl i18 1 35.10 / 29.81 +5.29 [4.98, 5.61]
+logcl i18 2 35.69 / 29.95 +5.74 [5.49, 6.02]
+  3 seeds: with 35.42±0.30 without 29.90±0.07 gain +5.52 [5.27, 5.78] gains sd 0.23
+retemp orig 0 47.23 / 39.90 +7.33 [6.66, 8.09]
+retemp orig 1 47.81 / 39.98 +7.83 [7.03, 8.65]
+retemp orig 2 47.96 / 39.80 +8.16 [7.53, 8.86]
+  3 seeds: with 47.67±0.39 without 39.89±0.09 gain +7.78 [7.16, 8.47] gains sd 0.42
+retemp i18 0 35.62 / 30.61 +5.00 [4.77, 5.25]
+retemp i18 1 35.71 / 30.51 +5.21 [5.00, 5.42]
+retemp i18 2 35.65 / 30.60 +5.05 [4.75, 5.35]
+  3 seeds: with 35.66±0.05 without 30.58±0.06 gain +5.08 [4.87, 5.30] gains sd 0.11
+LogCL s0 shuffled 38.85 minus strict -0.17 [-0.53, 0.18] gain lost 102%
+LogCL s0 yesterday 38.76 minus strict -0.26 [-0.63, 0.17] gain lost 103%
+LogCL s0 nine 40.47 minus strict +1.45 [1.01, 1.95] gain lost 80%
+LogCL s0 placebo 46.40 minus strict +7.38 [6.60, 8.20] gain lost 0%
+LogCL s1 shuffled 38.15 minus strict -1.12 [-1.71, -0.53] gain lost 114%
+LogCL s1 yesterday 38.61 minus strict -0.67 [-1.21, -0.09] gain lost 109%
+LogCL s1 nine 39.80 minus strict +0.52 [0.03, 1.08] gain lost 93%
+LogCL s1 placebo 46.61 minus strict +7.33 [6.64, 8.06] gain lost 6%
+Re-Temp ICEWS05-15 seed 0 56.20 / 44.92 +11.29 [10.95, 11.63]
+Re-Temp ICEWS05-15 seed 1 56.45 / 45.16 +11.29 [10.98, 11.62]
+Re-Temp ICEWS05-15 seed 2 55.93 / 45.05 +10.88 [10.56, 11.21]
+3 seeds: with 56.19±0.26 without 45.04±0.12 gain +11.15 [10.86, 11.47] gain sd 0.24

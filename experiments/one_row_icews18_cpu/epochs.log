@@ -1,0 +1,32 @@
+    Re-Temp released one18 seed 0, epoch 0: loss 14.1238, valid MRR 20.41, best 20.41 at epoch 0, measured 31.49 min
+    Re-Temp released one18 seed 0, epoch 1: loss 12.7363, valid MRR 23.05, best 23.05 at epoch 1, measured 34.84 min
+    Re-Temp released one18 seed 0, epoch 2: loss 11.8986, valid MRR 24.98, best 24.98 at epoch 2, measured 25.48 min
+    Re-Temp released one18 seed 0, epoch 3: loss 11.2302, valid MRR 26.36, best 26.36 at epoch 3, measured 22.64 min
+    Re-Temp released one18 seed 0, epoch 4: loss 10.6984, valid MRR 27.59, best 27.59 at epoch 4, measured 24.40 min
+    Re-Temp released one18 seed 0, epoch 5: loss 10.2344, valid MRR 28.66, best 28.66 at epoch 5, measured 28.25 min
+    Re-Temp released one18 seed 0, epoch 6: loss 9.8467, valid MRR 29.54, best 29.54 at epoch 6, measured 24.47 min
+    Re-Temp released one18 seed 0, epoch 7: loss 9.5250, valid MRR 30.25, best 30.25 at epoch 7, measured 27.01 min
+    Re-Temp released one18 seed 0, epoch 8: loss 9.2467, valid MRR 30.96, best 30.96 at epoch 8, measured 22.17 min
+    Re-Temp released one18 seed 0, epoch 9: loss 9.0110, valid MRR 31.37, best 31.37 at epoch 9, measured 22.49 min
+    Re-Temp released one18 seed 0, epoch 10: loss 8.8142, valid MRR 31.85, best 31.85 at epoch 10, measured 22.59 min
+    Re-Temp released one18 seed 0, epoch 11: loss 8.6360, valid MRR 32.22, best 32.22 at epoch 11, measured 27.85 min
+    Re-Temp released one18 seed 0, epoch 12: loss 8.4917, valid MRR 32.42, best 32.42 at epoch 12, measured 30.09 min
+    Re-Temp released one18 seed 0, epoch 13: loss 8.3534, valid MRR 32.75, best 32.75 at epoch 13, measured 26.05 min
+    Re-Temp released one18 seed 0, epoch 14: loss 8.2379, valid MRR 32.82, best 32.82 at epoch 14, measured 26.91 min
+    Re-Temp released one18 seed 0: test MRR 31.39 (ties half)
+    Re-Temp strict one18 seed 0, epoch 0: loss 14.1268, valid MRR 20.36, best 20.36 at epoch 0, measured 28.25 min
+    Re-Temp strict one18 seed 0, epoch 1: loss 12.7551, valid MRR 22.98, best 22.98 at epoch 1, measured 26.46 min
+    Re-Temp strict one18 seed 0, epoch 2: loss 11.9831, valid MRR 24.79, best 24.79 at epoch 2, measured 34.45 min
+    Re-Temp strict one18 seed 0, epoch 3: loss 11.3602, valid MRR 26.13, best 26.13 at epoch 3, measured 27.29 min
+    Re-Temp strict one18 seed 0, epoch 4: loss 10.8347, valid MRR 27.36, best 27.36 at epoch 4, measured 23.39 min
+    Re-Temp strict one18 seed 0, epoch 5: loss 10.3689, valid MRR 28.35, best 28.35 at epoch 5, measured 23.33 min
+    Re-Temp strict one18 seed 0, epoch 6: loss 9.9802, valid MRR 29.20, best 29.20 at epoch 6, measured 28.39 min
+    Re-Temp strict one18 seed 0, epoch 7: loss 9.6558, valid MRR 29.86, best 29.86 at epoch 7, measured 24.99 min
+    Re-Temp strict one18 seed 0, epoch 8: loss 9.3715, valid MRR 30.53, best 30.53 at epoch 8, measured 26.54 min
+    Re-Temp strict one18 seed 0, epoch 9: loss 9.1388, valid MRR 30.87, best 30.87 at epoch 9, measured 22.87 min
+    Re-Temp strict one18 seed 0, epoch 10: loss 8.9435, valid MRR 31.28, best 31.28 at epoch 10, measured 22.07 min
+    Re-Temp strict one18 seed 0, epoch 11: loss 8.7668, valid MRR 31.64, best 31.64 at epoch 11, measured 22.62 min
+    Re-Temp strict one18 seed 0, epoch 12: loss 8.6244, valid MRR 31.78, best 31.78 at epoch 12, measured 27.65 min
+    Re-Temp strict one18 seed 0, epoch 13: loss 8.4917, valid MRR 32.14, best 32.14 at epoch 13, measured 30.15 min
+    Re-Temp strict one18 seed 0, epoch 14: loss 8.3782, valid MRR 32.15, best 32.15 at epoch 14, measured 26.13 min
+    Re-Temp strict one18 seed 0: test MRR 30.74 (ties half)

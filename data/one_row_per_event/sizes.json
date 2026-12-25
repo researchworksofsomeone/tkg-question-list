@@ -1,0 +1,62 @@
+{
+ "ICEWS14s": {
+  "train": {
+   "rows_before": 74845,
+   "rows_after": 65221,
+   "removed_percent": 12.9,
+   "sha256": "e66a8989f4b001d0"
+  },
+  "valid": {
+   "rows_before": 8514,
+   "rows_after": 7323,
+   "removed_percent": 14.0,
+   "sha256": "3a55ab8813d10a02"
+  },
+  "test": {
+   "rows_before": 7371,
+   "rows_after": 6462,
+   "removed_percent": 12.3,
+   "sha256": "5db00f93c27842d2"
+  }
+ },
+ "ICEWS18": {
+  "train": {
+   "rows_before": 373018,
+   "rows_after": 328618,
+   "removed_percent": 11.9,
+   "sha256": "0cda8af38ba73f22"
+  },
+  "valid": {
+   "rows_before": 45995,
+   "rows_after": 40390,
+   "removed_percent": 12.2,
+   "sha256": "fd7cf3bd277c9334"
+  },
+  "test": {
+   "rows_before": 49545,
+   "rows_after": 43453,
+   "removed_percent": 12.3,
+   "sha256": "379571df00ffbb52"
+  }
+ },
+ "ICEWS05-15": {
+  "train": {
+   "rows_before": 368868,
+   "rows_after": 318251,
+   "removed_percent": 13.7,
+   "sha256": "5c5b918ab3714f74"
+  },
+  "valid": {
+   "rows_before": 46302,
+   "rows_after": 40269,
+   "removed_percent": 13.0,
+   "sha256": "6e9cdd35554fdbc5"
+  },
+  "test": {
+   "rows_before": 46159,
+   "rows_after": 39799,
+   "removed_percent": 13.8,
+   "sha256": "23114c0a6683dca5"
+  }
+ }
+}

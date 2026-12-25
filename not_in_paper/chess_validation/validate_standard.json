@@ -1,0 +1,58 @@
+{
+ "orbit/null": [
+  false,
+  false,
+  false,
+  false,
+  false
+ ],
+ "orbit/planted": [
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "diversity/null": [
+  false,
+  false,
+  false,
+  false,
+  false
+ ],
+ "diversity/planted": [
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "closure/null": [
+  false,
+  false,
+  false,
+  false,
+  false
+ ],
+ "closure/planted": [
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "holonomy/null": [
+  false,
+  false,
+  false,
+  false,
+  false
+ ],
+ "holonomy/planted": [
+  true,
+  true,
+  true,
+  true,
+  true
+ ]
+}

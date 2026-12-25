@@ -1,0 +1,90 @@
+@app.cell
+def _(CFG, FD_REPO, SHIMS, ev):
+    # ---- PREFLIGHT: every file CognTKE reads, its imports, the model class and the data loader, before training ------
+    for _name in CFG["datasets"]:
+        ev.cogn_preflight(FD_REPO, SHIMS, _name, ev.log)
+    PREFLIGHT_OK = True
+    return (PREFLIGHT_OK,)
+
+
+@app.cell
+def _(CFG, CLAIMS, FD, FD_REPO, HOST, PREFLIGHT_OK, SHIMS, STORE, ev):
+    # ---- RUN: one unit per dataset; finished units are skipped; no retries ------------------------------------------
+    import traceback, gc, time
+
+    def _cogn(name, seed):
+        _t0 = time.time()
+        _ck = ev.PhaseCkpt(STORE, f"cogntke_{name}_seed{seed}", dict(cogntke=ev.COGN_COMMIT, seed=seed, **FD),
+                           every_min=FD["every_min"], log=ev.log)
+        _hist, _summ = ev.run_cogn(FD_REPO, SHIMS, name, FD["n_epochs"], seed, ev.log, ck=_ck, every_min=FD["every_min"])
+        _res = dict(_summ, history=_hist, dataset=name, seed=seed, host=HOST, commit=ev.COGN_COMMIT, args=ev.COGN_ARGS,
+                    port_fixes=ev.COGN_PORT_FIXES, wall_h=(time.time() - _t0) / 3600)
+        if not STORE.write_json(f"results/cogntke_{name}_seed{seed}.json", _res):
+            raise RuntimeError("upload of the result failed")
+        ev.log(f"cogntke_{name}_seed{seed}: test MRR {_res['test']['MRR']:.4f} (authors' ranking), "
+               f"{_res['ties_half']['test']['MRR']:.4f} (ties half) ({_res['wall_h']:.1f} h this session)")
+
+    _units = [(_n, CFG["seed"]) for _n in CFG["datasets"]]
+    DONE = {}
+    while True:
+        _waiting = []
+        for _name, _seed in _units:
+            _unit = f"cogntke_{_name}_seed{_seed}"
+            if _unit in DONE:
+                continue
+            if STORE.read_json(f"results/{_unit}.json"):
+                ev.log(f"{_unit}: already done, skipped"); DONE[_unit] = True; continue
+            if not CLAIMS.try_claim(_unit, 1):
+                _c = CLAIMS.holder(_unit) or {}
+                _age = (time.time() - _c.get("t_beat", time.time())) / 60
+                ev.log(f"{_unit}: claimed by {_c.get('host', '?')} (last heartbeat {_age:.0f} min ago). If that machine "
+                       f"or kernel has stopped, this one takes it over after {CLAIMS.stale / 60:.0f} min of silence "
+                       f"and resumes it from its last checkpoint.")
+                _waiting.append(_unit); continue
+            try:
+                ev.log(f"{_unit}: start on {HOST}")
+                _cogn(_name, _seed)
+                DONE[_unit] = True
+            except Exception as _e:  # noqa: BLE001
+                _tb = traceback.format_exc()
+                STORE.write_json(f"results/{_unit}.error.json", dict(error=f"{type(_e).__name__}: {_e}", traceback=_tb, host=HOST))
+                ev.log(f"{_unit}: FAILED: {type(_e).__name__}: {_e}\\n{_tb}")
+                CLAIMS.release(_unit); STORE.put(f"logs/{HOST}.log")
+                raise RuntimeError(f"{_unit} failed: {type(_e).__name__}: {_e}. The notebook stopped here; nothing else ran.") from None
+            finally:
+                CLAIMS.release(_unit)
+                STORE.put(f"logs/{HOST}.log")
+                gc.collect()
+        if not _waiting:
+            break
+        ev.log(f"waiting for {_waiting} (held by a claim); checking again in 5 min")
+        time.sleep(300)
+    return (DONE,)
+
+
+@app.cell
+def _(CFG, DONE, STORE, ev, mo):
+    # ---- REPORT -----------------------------------------------------------------------------------------------------
+    # Test time-aware filtered MRR x100. CognTKE paper; ours = closure learner, 4 seeds (ties counted half);
+    # FreqDiff reproduced from its authors' code, 4 seeds. Same splits for all (CognTKE's data is byte-identical to ours).
+    PAPER = {"ICEWS14": 46.06, "ICEWS18": 35.24, "ICEWS05-15": 53.13}
+    OURS = {"ICEWS14": "47.61 ± 0.14", "ICEWS18": "35.23 ± 0.03", "ICEWS05-15": "53.27 ± 0.09"}
+    FDR = {"ICEWS14": "44.00 ± 0.29", "ICEWS18": "33.00 ± 0.11", "ICEWS05-15": "48.28 ± 0.11"}
+    _rows = ["| dataset | CognTKE, authors' ranking | CognTKE, ties counted half | share of test questions with ties | best epoch | CognTKE paper | ours (4 seeds) | FreqDiff reproduced (4 seeds) |",
+             "|---|---|---|---|---|---|---|---|"]
+    for _n in CFG["datasets"]:
+        _r = STORE.read_json(f"results/cogntke_{_n}_seed{CFG['seed']}.json")
+        if _r:
+            _rows.append(f"| {_n} | {100 * _r['test']['MRR']:.2f} | {100 * _r['ties_half']['test']['MRR']:.2f} | "
+                         f"{100 * _r['ties_half']['test']['tied_share']:.1f}% | {_r['best_epoch']} | {PAPER.get(_n, '-')} | "
+                         f"{OURS.get(_n, '-')} | {FDR.get(_n, '-')} |")
+        else:
+            _rows.append(f"| {_n} | not run yet | | | | {PAPER.get(_n, '-')} | {OURS.get(_n, '-')} | {FDR.get(_n, '-')} |")
+    REPORT = (f"# CognTKE reproduction, seed {CFG['seed']} (test, time-aware filtered MRR x100)\n\n" + "\n".join(_rows) + "\n")
+    _p2 = STORE._lpath("reports/REPORT.md")
+    ev.atomic_write_bytes(_p2, REPORT.encode())
+    STORE.put("reports/REPORT.md")
+    mo.md(REPORT)
+    return
+
+

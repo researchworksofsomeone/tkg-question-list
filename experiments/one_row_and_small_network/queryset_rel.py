@@ -1,0 +1,53 @@
+"""AUDIT test (run log #153): what is the day's question list worth? Real ICEWS14, valid only. NOT a method: a real forecaster has no such list.
+arms: strict | same (questions of the same direction at t, as in a global graph built from the question batch) | prev (placebo: the list of the last past step) | bothdir (ceiling)
+usage: queryset.py ARM SEED OUT"""
+import sys; sys.path.insert(0, "experiments/one_row_and_small_network")
+ARM = sys.argv[1]; sys.argv = [sys.argv[0]] + sys.argv[2:]
+import pilot as P
+from pilot import *
+f = "work/fs/qset14.npz" if P.DS == "ICEWS14s" else f"work/fs/qset_{P.DS}.npz"
+if not os.path.exists(f):
+    A = np.zeros((NT, 2, NE), np.float32); G = np.zeros((NT, 2, NE), np.float32); H = {}; i = 0
+    while i < n2:                                          # train and valid only
+        t = Q[i, 3]; j = i
+        while j < n2 and Q[j, 3] == t: j += 1
+        for s, r in {(a, b) for a, b, _, _ in Q[i:j]}:
+            d = int(r >= NR); A[t, d, s] += 1
+            for o in H.get((s, r), ()): G[t, d, o] += 1     # number of listed (s', r') whose past answers contain o
+        for s, r, o, _ in Q[i:j]: H.setdefault((s, r), set()).add(o)
+        i = j
+    np.savez_compressed(f, A=A, G=G)
+z = np.load(f); A, G = np.log1p(z["A"]), np.log1p(z["G"])
+if ARM == "prev": A, G = [np.concatenate([np.zeros_like(x[:1]), x[:-1]]) for x in (A, G)]
+seen = z["A"] > 0
+def feats(q):                                              # [B, NE, F]
+    t, d = q[:, 3].numpy(), (q[:, 1] >= NR).numpy().astype(int); L = [A[t, d], G[t, d]]
+    if ARM == "bothdir": L += [A[t, 1 - d], G[t, 1 - d]]
+    return torch.from_numpy(np.stack(L, 2))
+REL = ARM in ("rel", "relprev")
+if REL:                                                    # M[t][d]: sparse (entity, relation) pairs asked at t in direction d
+    M = {}; uq = np.unique(Q[:n2][:, [3, 0, 1]], axis=0); ts = sorted(set(uq[:, 0])); prevt = dict(zip(ts[1:], ts[:-1]))
+    for t in ts:
+        for d in (0, 1):
+            u = uq[(uq[:, 0] == t) & ((uq[:, 2] >= NR) == bool(d))]; M[t, d] = torch.from_numpy(u[:, 1].astype(np.int64)), torch.from_numpy(u[:, 2].astype(np.int64))
+    if ARM == "relprev": A, G = [np.concatenate([np.zeros_like(x[:1]), x[:-1]]) for x in (A, G)]; M = {(t, d): M.get((prevt.get(t, -1), d), (torch.zeros(0, dtype=torch.long),) * 2) for t in ts for d in (0, 1)}
+nx = {"strict": 0, "same": 2, "prev": 2, "bothdir": 4, "rel": 3, "relprev": 3}[ARM]
+class Net(nn.Module):
+    def __init__(s):
+        super().__init__(); s.re = nn.Embedding(2 * NR, 16); s.h = nn.Sequential(nn.Linear(5 + 1 + nx + 16, 64), nn.ReLU(), nn.Linear(64, 64), nn.ReLU(), nn.Linear(64, 1))
+        s.g = nn.Linear(16, 1 + nx)
+        if REL: s.qa, s.qb, s.qc = nn.Embedding(2 * NR, 16), nn.Embedding(2 * NR, 16), nn.Embedding(2 * NR, 1); nn.init.zeros_(s.qc.weight); nn.init.normal_(s.qb.weight, std=.1)
+    def forward(s, q, ix):
+        row, pos, _ = pairs(ix); re = s.re(q[:, 1]); o = HO[pos]; pp = POP[q[:, 3]]; fe = [HF[pos], pp[row, o][:, None]]; g = s.g(re); b = F.softplus(g[:, :1]) * pp
+        if REL:
+            t, d = q[:, 3].tolist(), (q[:, 1] >= NR).int().tolist(); L = [M[x] for x in zip(t, d)]
+            e, r2 = torch.cat([x[0] for x in L]), torch.cat([x[1] for x in L]); w = torch.repeat_interleave(torch.arange(len(L)), torch.tensor([len(x[0]) for x in L]))
+            m = e != q[w, 0]; e, r2, w = e[m], r2[m], w[m]                     # the question itself is not evidence
+            S = torch.zeros(len(L), NE).index_put((w, e), (r2 == q[w, 1]).float(), accumulate=True)
+            P = torch.zeros(len(L), NE).index_put((w, e), (s.qb(r2) * s.qa(q[:, 1])[w]).sum(1) + s.qc(r2)[:, 0], accumulate=True)
+            X = torch.cat([feats(q), S[..., None]], 2); fe.append(X[row, o]); b = b + torch.einsum("bef,bf->be", X, g[:, 1:]) + P
+        elif nx: X = feats(q); fe.append(X[row, o]); b = b + torch.einsum("bef,bf->be", X, g[:, 1:])
+        return b.index_put((row, o), s.h(torch.cat(fe + [re[row]], 1)).squeeze(1), accumulate=True)
+seed(30); N = Net(); sc = lambda ix: (N(QT[ix], ix), 0.)
+b, h = fit(N.parameters(), sc, np.arange(n1), int(os.environ.get("EP", "25")), 2e-3, val=lambda: evaluate(lambda ix: sc(ix)[0], n1, n2), train=N.train, snap=lambda: copy.deepcopy(N.state_dict()), tag=ARM)
+N.load_state_dict(b[2]); np.save(OUT + ".valid_rr.npy", evaluate(lambda ix: sc(ix)[0], n1, n2)); RES[ARM] = dict(valid=b[0], epoch=b[1], hist=h); save(); log("==", ARM, "valid %.2f" % b[0])
