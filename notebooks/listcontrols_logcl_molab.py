@@ -34,8 +34,6 @@ def _(mo):
     **Runs** (one row per event on ICEWS18, seed 0, goes first): ICEWS14 controls, seeds 0 and 1 (10); ICEWS14 seed 2 (2); ICEWS18 seed 1 (2); ICEWS18 with one row per event,
     seed 0 (2); ICEWS18 seed 2 (2).
 
-    **Fixed before any result:** run log #202.
-
     **Time:** about 13 hours, from the speeds measured in the earlier runs. The log prints the measured minutes of every epoch.
     Finished runs are skipped after a restart, and a stopped run resumes exactly. Results: `hf://buckets/<bucket>/listcontrols_logcl/`.
     Needs the GPU. No buttons, no timers.

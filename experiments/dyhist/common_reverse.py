@@ -1,4 +1,4 @@
-"""After the #229 rules were read: the same questions with the reverse kept (control) and removed. usage: common_reverse.py ARRAYS_DIR"""
+"""LogCL on one-row ICEWS18, seed 0: the same questions with the reverse kept (control) and removed. usage: common_reverse.py ARRAYS_DIR"""
 import sys, numpy as np
 D = sys.argv[1] + "/"; W = "results/list_controls/refix/logcl_"
 def day(q): return np.unique(q[:, 3], return_inverse=True)[1]

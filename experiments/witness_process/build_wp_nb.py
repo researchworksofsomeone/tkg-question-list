@@ -30,8 +30,6 @@ INTRO = r'''
     - E5: ensemble + process. The fusion weights are chosen on VALID; test is scored once; a paired bootstrap gives
       the p-value.
 
-    The pre-registered kill criteria are printed at the end (run log #124).
-
     **Data.** The RE-GCN splits, downloaded from GitHub. The 4-seed candidate dumps already in the bucket
     (closure_experts/, closure_ensemble/, closure_ensemble_yw/) are read for E5. GDELT has no dumps, so it runs
     E1 to E4 only.

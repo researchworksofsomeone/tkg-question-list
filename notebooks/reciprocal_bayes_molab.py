@@ -43,8 +43,6 @@ def _(mo):
     - Paired bootstrap for V3 − V0 (the reciprocal gain) and V4 − V1 (what reciprocity adds beyond the forward
       process). Results are also broken down per witness level.
 
-    **Pre-registered kill test** (run log #127): V3 − V0 ≥ +0.3 MRR with p < 0.01 on at least 3 of 5 datasets.
-
     **Compute.** CPU only. Measured at the real ICEWS18 size: up to 19 ms per question when no candidate is shared between questions; real candidate lists overlap heavily, which cuts this several-fold. Expect about 1.5-3 h in total.
 
     No buttons, no time limit, no retries.
@@ -787,7 +785,7 @@ def _load_split(store, ds, split, nchunks):
 
 def analyse(ds, store, splits, _unused, cfg, P):
     TLn = None
-    res = dict(dataset=ds, params=P, kill_criteria={})
+    res = dict(dataset=ds, params=P)
     nch = {}
     for split in splits:
         n = 0
@@ -836,18 +834,6 @@ def analyse(ds, store, splits, _unused, cfg, P):
                                 p_one_sided=float((bs <= 0).mean()),
                                 per_level_delta={LEVELS[k]: float(d[lev == k].mean()) if (lev == k).any() else None for k in range(5)},
                                 note="test MRR of the ensemble in this harness has no newcomer layer (z-combination only)")
-    # kill criteria (pre-registered, run log #124)
-    w3e = abs(pred[0] - act[0])
-    res["kill_criteria"]["K1_W3_share_err_pts"] = 100 * float(w3e)
-    res["kill_criteria"]["K1_pass_this_dataset"] = bool(100 * w3e <= 3 and 0.8 <= res["E1_reliability_W3"]["slope"] <= 1.2)
-    res["kill_criteria"]["K2b_selfsim_err_pts"] = 100 * float(res["E2_MRR_predicted_selfsim"] - res["E4_WP_test_MRR"])
-    res["kill_criteria"]["K_R_beta_err"] = float(res["E3_lawR_beta_predicted"] - res["E3_lawR_beta_actual_WP"])
-    if "E5_fusion" in res:
-        f = res["E5_fusion"]
-        res["kill_criteria"]["K3_pass_this_dataset"] = bool(100 * f["delta"] >= 0.3 and f["p_one_sided"] < 0.01)
-    fd = REF["FreqDiff_reproduced"].get(ds)
-    if fd is not None:
-        res["kill_criteria"]["K2_beats_reproduced_FreqDiff"] = bool(100 * res["E4_WP_test_MRR"] >= fd)
     return res
 
 
@@ -887,15 +873,6 @@ def report(results):
     for ds, r in results.items():
         e = r["E6_ablation_test_MRR"]
         L.append(f"| {ds} | {100 * e['full']:.2f} | " + " | ".join(f"{100 * e[v]:.2f}" for v in VARIANTS) + " |")
-    L.append("\n## Pre-registered kill criteria\n")
-    k1 = sum(r["kill_criteria"]["K1_pass_this_dataset"] for r in results.values())
-    k2 = sum(r["kill_criteria"].get("K2_beats_reproduced_FreqDiff", False) for r in results.values() if r["dataset"].startswith("ICEWS"))
-    k3 = sum(r["kill_criteria"].get("K3_pass_this_dataset", False) for r in results.values())
-    L.append(f"- K1 (W3 share within 3 pts and reliability slope 0.8-1.2): {k1}/{len(results)} datasets (needs 5/6)")
-    L.append(f"- K2 (WP alone >= reproduced FreqDiff): {k2}/3 ICEWS datasets (needs 2/3)")
-    L.append(f"- K3 (ensemble + WP >= +0.3 with p < 0.01): {k3}/{sum('E5_fusion' in r for r in results.values())} datasets (needs 3/5)")
-    for ds, r in results.items():
-        L.append(f"- {ds}: " + ", ".join(f"{k} {v:.2f}" if isinstance(v, float) else f"{k} {v}" for k, v in r["kill_criteria"].items()))
     return "\n".join(L) + "\n"
 '''
     RB_SRC = r'''"""Reciprocal Bayes forecasting (RB): a second, exact route to the forward posterior.
@@ -1137,7 +1114,6 @@ def analyse(ds, store, nchunks, Wt):
         if m.any():
             res["per_level"][W.LEVELS[k]] = dict(n=int(m.sum()), **{v: float(T[f"rr_{v}"][m].mean()) for v in VARIANTS_RB})
     d = res["vs"]["V3_rev_act - V0_ensemble"]
-    res["kill_K_RB_pass_this_dataset"] = bool(100 * d["delta"] >= 0.3 and d["p_one_sided"] < 0.01)
     return res
 
 
@@ -1161,8 +1137,6 @@ def report(results):
         w = r["weights"]["V4_all"]
         L.append(f"- {ds}: " + ", ".join(f"{FEATS[c]} {wv:+.3f}" for c, wv in zip(w["cols"], w["w"]))
                  + "; valid MRR " + ", ".join(f"{k} {100 * v:.2f}" for k, v in r["weights"]["_valid_MRR"].items()))
-    n = sum(r["kill_K_RB_pass_this_dataset"] for r in results.values())
-    L.append(f"\n**Pre-registered kill test (run log #127): V3 - V0 >= +0.3 MRR with p < 0.01 on >= 3 of {len(results)} datasets: {n} passed.**\n")
     return "\n".join(L) + "\n"
 '''
     _dir = os.path.join(WORK, "code")

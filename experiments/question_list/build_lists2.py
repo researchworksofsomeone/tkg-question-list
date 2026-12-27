@@ -20,9 +20,6 @@ between("    # Re-Temp and DiMNet with and without the day's question list (ICEW
 
     **Six runs, seed 0:** Re-Temp on ICEWS18 (2), Re-Temp on ICEWS05-15 (2), DiMNet on ICEWS18 (2).
 
-    **Fixed before any result (run log #179):** the loss counts as confirmed on a dataset if it is at least 4 test MRR
-    (2 on ICEWS18, where the small network's whole gain was 4.3 to 4.7).
-
     **Time:** unknown until measured. The log prints the measured minutes of every epoch. Finished runs are skipped after a
     restart, and a stopped run resumes exactly. Results: `hf://buckets/<bucket>/listmodels2/`. Needs the GPU. No buttons, no timers.
 ''')

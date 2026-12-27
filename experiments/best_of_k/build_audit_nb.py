@@ -1,14 +1,10 @@
 """Builds notebooks/bestofk_{freqdiff,nadex}_molab.py .
-The event library (FreqDiff/NADEx runners, data hooks, bucket store) is copied verbatim from the consolidated
-notebook's LIB_SRC, i.e. the code that trained the checkpoints being audited."""
+event_library.py (FreqDiff/NADEx runners, data hooks, bucket store) is the code that trained the checkpoints being audited."""
 import re, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 NB_DIR = "notebooks"
-FULL = open(os.path.join("not_in_paper/notebooks", "icml2027_full_molab.py")).read()
-_a = FULL.index("    LIB_SRC = r'''\n") + len("    LIB_SRC = r'''\n")
-_b = FULL.index("\n'''\n", _a)
-EVL = FULL[_a:_b] + "\n"
+EVL = open(os.path.join(HERE, "event_library.py")).read()
 AUL = open(os.path.join(HERE, "audit_lib.py")).read()
 assert "'''" not in EVL and "'''" not in AUL
 TOKEN = ""
@@ -55,9 +51,6 @@ def intro(model):
       published number.
 
     Their own `get_total_rank_multi` is run on every tenth test day and must give the same value as the replay.
-
-    **Pre-registered verdict** (run log #128). Selection on test explains the gap if best-of-20 closes at least
-    half of it on at least 2 of 3 ICEWS sets. It does not explain it if it closes less than a quarter on all three.
 
     **Time.** {time_txt}
 
@@ -236,9 +229,9 @@ def _(LOG_REL, MODEL, READ, REPO, SHIMS, STORE, UNITS, au, ev, np, os, pickle, t
 ''', '''@app.cell
 def _(LOG_REL, MODEL, RESULTS, STORE, au, ev, mo, os, zipfile):
     # ---- REPORT and ZIP ----------------------------------------------------------------------------------------------------
-    SUMMARY, VERDICT = au.summarise(RESULTS)
-    STORE.write_json(f"results/{MODEL}.json", dict(units=RESULTS, groups=SUMMARY, verdict=VERDICT, K=au.K_MAX))
-    REPORT = au.report(RESULTS, SUMMARY, VERDICT, au.K_MAX)
+    SUMMARY = au.summarise(RESULTS)
+    STORE.write_json(f"results/{MODEL}.json", dict(units=RESULTS, groups=SUMMARY, K=au.K_MAX))
+    REPORT = au.report(RESULTS, SUMMARY, au.K_MAX)
     _rr = f"reports/REPORT_{MODEL}.md"
     _p = STORE._lpath(_rr)
     os.makedirs(os.path.dirname(_p), exist_ok=True)

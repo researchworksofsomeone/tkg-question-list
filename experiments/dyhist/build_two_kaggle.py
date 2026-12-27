@@ -27,13 +27,11 @@ reverse (the same two actors swapped, any relation) is asked the same day. This 
 - `norev18`: of every pair of actors with events in both directions on a day, one direction is kept, chosen at random.
 - `norev18ctrl`: the control. As many events are deleted each day, but only from events without a reverse.
 
-**Fixed before any run:** run log #229. A miss is reported as a miss.
 '''),
 'dyhist_onerow_kaggle':('# DyHist on ICEWS14 with one row per event',DY+NC+NR,'''
 **The question.** On the original ICEWS14 the question list is worth 7.30 MRR to DyHist. This notebook retrains DyHist with and without the list on our split
 that stores each event once. If the mirrored rows are the cause, most of the gain should disappear.
 
-**Fixed before any run:** run log #229. A miss is reported as a miss.
 ''')}
 C1='''# ---- SETUP: work folder, bucket, GPU check, process launcher ----
 import os, subprocess, sys, threading, time

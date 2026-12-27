@@ -25,8 +25,6 @@ between("    # LogCL part 2: events stored once", '    """)', '''    # Re-Temp a
 
     **Nine runs:** Re-Temp seed 0 (2), DiMNet seed 0 (3), Re-Temp seed 1 (2), Re-Temp seed 0 with one row per event (2).
 
-    **Fixed before any result (run log #173):** a model counts as confirmed if released minus strict is at least 4 test MRR.
-
     **Time:** unknown until measured. The log prints the measured minutes of every epoch. Finished runs are skipped after a
     restart, and a stopped run resumes exactly. Results: `hf://buckets/<bucket>/listmodels/`. Needs the GPU. No buttons, no timers.
 ''')

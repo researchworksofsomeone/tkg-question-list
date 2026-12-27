@@ -7,7 +7,7 @@ SCR = os.path.dirname(HERE)
 OUT = sys.argv[1]
 ev3 = open(os.path.join(SCR, "lib_events.py")).read().replace('os.environ.get("DUMP_CAND")', "DUMP_CANDIDATES")
 ev3 = "DUMP_CANDIDATES = True   # the expert arbiter needs every valid/test question's candidates and scores\n\n" + ev3
-parts = [open(os.path.join(SCR, "..", "not_in_paper", "notebooks", "chess_src", "lib_core.py")).read(), ev3, open(os.path.join(SCR, "lib_regcn.py")).read(),
+parts = [open(os.path.join(SCR, "lib_core.py")).read(), ev3, open(os.path.join(SCR, "lib_regcn.py")).read(),
          open(os.path.join(HERE, "lib_fd.py")).read(), open(os.path.join(HERE, "lib_blend.py")).read()]
 lib = "\n\n\n".join(p.rstrip() for p in parts) + "\n"
 assert "'''" not in lib

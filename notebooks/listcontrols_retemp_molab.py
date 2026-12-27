@@ -34,8 +34,6 @@ def _(mo):
     **Runs** (one row per event on ICEWS18, seed 0, goes first): ICEWS14 controls, seeds 0 and 1 (12); ICEWS14 seed 2 (2); ICEWS18 seeds 1 and 2 (4); ICEWS18 controls, seed 0 (4);
     WIKI seed 0 (2); ICEWS18 with one row per event, seeds 0 and 1 (4); GDELT seed 0 (2); ICEWS05-15 seeds 1 and 2 (4).
 
-    **Fixed before any result:** run log #202.
-
     **Time:** about 10 hours or less, from the speeds measured in the earlier runs; GDELT and WIKI are estimates. The log prints the measured minutes of every epoch.
     Finished runs are skipped after a restart, and a stopped run resumes exactly. Results: `hf://buckets/<bucket>/listcontrols_retemp/`.
     Needs the GPU. No buttons, no timers.

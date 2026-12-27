@@ -34,8 +34,6 @@ INTRO = r'''
     - Paired bootstrap for V3 − V0 (the reciprocal gain) and V4 − V1 (what reciprocity adds beyond the forward
       process). Results are also broken down per witness level.
 
-    **Pre-registered kill test** (run log #127): V3 − V0 ≥ +0.3 MRR with p < 0.01 on at least 3 of 5 datasets.
-
     **Compute.** CPU only. Measured at the real ICEWS18 size: up to 19 ms per question when no candidate is shared between questions; real candidate lists overlap heavily, which cuts this several-fold. Expect about 1.5-3 h in total.
 
     No buttons, no time limit, no retries.

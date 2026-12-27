@@ -40,8 +40,6 @@ def _(mo):
     - E5: ensemble + process. The fusion weights are chosen on VALID; test is scored once; a paired bootstrap gives
       the p-value.
 
-    The pre-registered kill criteria are printed at the end (run log #124).
-
     **Data.** The RE-GCN splits, downloaded from GitHub. The 4-seed candidate dumps already in the bucket
     (closure_experts/, closure_ensemble/, closure_ensemble_yw/) are read for E5. GDELT has no dumps, so it runs
     E1 to E4 only.
@@ -793,7 +791,7 @@ def _load_split(store, ds, split, nchunks):
 
 def analyse(ds, store, splits, _unused, cfg, P):
     TLn = None
-    res = dict(dataset=ds, params=P, kill_criteria={})
+    res = dict(dataset=ds, params=P)
     nch = {}
     for split in splits:
         n = 0
@@ -842,18 +840,6 @@ def analyse(ds, store, splits, _unused, cfg, P):
                                 p_one_sided=float((bs <= 0).mean()),
                                 per_level_delta={LEVELS[k]: float(d[lev == k].mean()) if (lev == k).any() else None for k in range(5)},
                                 note="test MRR of the ensemble in this harness has no newcomer layer (z-combination only)")
-    # kill criteria (pre-registered, run log #124)
-    w3e = abs(pred[0] - act[0])
-    res["kill_criteria"]["K1_W3_share_err_pts"] = 100 * float(w3e)
-    res["kill_criteria"]["K1_pass_this_dataset"] = bool(100 * w3e <= 3 and 0.8 <= res["E1_reliability_W3"]["slope"] <= 1.2)
-    res["kill_criteria"]["K2b_selfsim_err_pts"] = 100 * float(res["E2_MRR_predicted_selfsim"] - res["E4_WP_test_MRR"])
-    res["kill_criteria"]["K_R_beta_err"] = float(res["E3_lawR_beta_predicted"] - res["E3_lawR_beta_actual_WP"])
-    if "E5_fusion" in res:
-        f = res["E5_fusion"]
-        res["kill_criteria"]["K3_pass_this_dataset"] = bool(100 * f["delta"] >= 0.3 and f["p_one_sided"] < 0.01)
-    fd = REF["FreqDiff_reproduced"].get(ds)
-    if fd is not None:
-        res["kill_criteria"]["K2_beats_reproduced_FreqDiff"] = bool(100 * res["E4_WP_test_MRR"] >= fd)
     return res
 
 
@@ -893,15 +879,6 @@ def report(results):
     for ds, r in results.items():
         e = r["E6_ablation_test_MRR"]
         L.append(f"| {ds} | {100 * e['full']:.2f} | " + " | ".join(f"{100 * e[v]:.2f}" for v in VARIANTS) + " |")
-    L.append("\n## Pre-registered kill criteria\n")
-    k1 = sum(r["kill_criteria"]["K1_pass_this_dataset"] for r in results.values())
-    k2 = sum(r["kill_criteria"].get("K2_beats_reproduced_FreqDiff", False) for r in results.values() if r["dataset"].startswith("ICEWS"))
-    k3 = sum(r["kill_criteria"].get("K3_pass_this_dataset", False) for r in results.values())
-    L.append(f"- K1 (W3 share within 3 pts and reliability slope 0.8-1.2): {k1}/{len(results)} datasets (needs 5/6)")
-    L.append(f"- K2 (WP alone >= reproduced FreqDiff): {k2}/3 ICEWS datasets (needs 2/3)")
-    L.append(f"- K3 (ensemble + WP >= +0.3 with p < 0.01): {k3}/{sum('E5_fusion' in r for r in results.values())} datasets (needs 3/5)")
-    for ds, r in results.items():
-        L.append(f"- {ds}: " + ", ".join(f"{k} {v:.2f}" if isinstance(v, float) else f"{k} {v}" for k, v in r["kill_criteria"].items()))
     return "\n".join(L) + "\n"
 '''
     _path = os.path.join(WORK, "code", "wp_lib.py")

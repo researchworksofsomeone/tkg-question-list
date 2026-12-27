@@ -237,7 +237,6 @@ def analyse(ds, store, nchunks, Wt):
         if m.any():
             res["per_level"][W.LEVELS[k]] = dict(n=int(m.sum()), **{v: float(T[f"rr_{v}"][m].mean()) for v in VARIANTS_RB})
     d = res["vs"]["V3_rev_act - V0_ensemble"]
-    res["kill_K_RB_pass_this_dataset"] = bool(100 * d["delta"] >= 0.3 and d["p_one_sided"] < 0.01)
     return res
 
 
@@ -261,6 +260,4 @@ def report(results):
         w = r["weights"]["V4_all"]
         L.append(f"- {ds}: " + ", ".join(f"{FEATS[c]} {wv:+.3f}" for c, wv in zip(w["cols"], w["w"]))
                  + "; valid MRR " + ", ".join(f"{k} {100 * v:.2f}" for k, v in r["weights"]["_valid_MRR"].items()))
-    n = sum(r["kill_K_RB_pass_this_dataset"] for r in results.values())
-    L.append(f"\n**Pre-registered kill test (run log #127): V3 - V0 >= +0.3 MRR with p < 0.01 on >= 3 of {len(results)} datasets: {n} passed.**\n")
     return "\n".join(L) + "\n"

@@ -1,6 +1,7 @@
 """The list's value on the SAME questions, trained and tested on original against one-row ICEWS14 .
 delta_mirror = (original list - original strict) - (one-row list - one-row strict), per question, paired; 95% intervals from 10,000
 resamples of the 31 test days, all four runs resampled together. Also the share of the original gain that disappears.
+Seeds 0 and 1; three_seeds.py covers all seeds and gives the change with the opposite sign (after minus before), as in Table 9 of the paper.
 Reads saved per-question ranks only. usage: matched_did.py [OUT_JSON]"""
 import sys, json, numpy as np
 L = "work/lcl/"; NR = 230; NINE8 = [1, 4, 5, 12, 17, 19, 27, 114]

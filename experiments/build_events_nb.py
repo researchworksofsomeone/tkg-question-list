@@ -2,7 +2,7 @@
 import os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-CORE = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "..", "not_in_paper", "notebooks", "chess_src", "lib_core.py")
+CORE = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "lib_core.py")
 OUT = sys.argv[1]
 lib = open(CORE).read().rstrip() + "\n\n\n" + open(os.path.join(HERE, "lib_events.py")).read().rstrip() + "\n\n\n" + open(os.path.join(HERE, "lib_regcn.py")).read().rstrip() + "\n"
 assert "'''" not in lib

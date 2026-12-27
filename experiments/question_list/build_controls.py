@@ -1,4 +1,4 @@
-"""Two notebooks (run log #202): third seeds, one row per event on ICEWS18, matched
+"""Two notebooks: third seeds, one row per event on ICEWS18, matched
 controls for the day's question list, and Re-Temp outside ICEWS.
 usage: build_controls.py retemp|logcl [OUT]"""
 import os, re, sys, subprocess, tempfile
@@ -29,7 +29,6 @@ if WHICH == "retemp":
     **Runs** (one row per event on ICEWS18, seed 0, goes first): ICEWS14 controls, seeds 0 and 1 (12); ICEWS14 seed 2 (2); ICEWS18 seeds 1 and 2 (4); ICEWS18 controls, seed 0 (4);
     WIKI seed 0 (2); ICEWS18 with one row per event, seeds 0 and 1 (4); GDELT seed 0 (2); ICEWS05-15 seeds 1 and 2 (4).
 
-    **Fixed before any result:** run log #202.
 '''
     UNITS = [(f"retemp_one18_{a}", 0) for a in ("released", "strict")]
     UNITS += [(f"retemp_orig_{a}", s) for s in (0, 1) for a in ("nine", "placebo", "shuffled", "empty", "active", "matched")]
@@ -51,7 +50,6 @@ else:
     **Runs** (one row per event on ICEWS18, seed 0, goes first): ICEWS14 controls, seeds 0 and 1 (10); ICEWS14 seed 2 (2); ICEWS18 seed 1 (2); ICEWS18 with one row per event,
     seed 0 (2); ICEWS18 seed 2 (2).
 
-    **Fixed before any result:** run log #202.
 '''
     UNITS = [(f"logcl_one18_{a}", 0) for a in ("released", "strict")]
     UNITS += [(f"logcl_orig_{a}", s) for s in (0, 1) for a in ("aligned", "nine", "placebo", "shuffled", "yesterday")]

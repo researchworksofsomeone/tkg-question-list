@@ -15,6 +15,7 @@ One line per file, taken from its own description where it has one.
 |---|---|
 | `build_events_nb.py` | Assembles the event-forecasting molab notebook from lib_core.py (bucket, claims, downloads) and lib_events.py. |
 | `freqdiff_runner.py` | FreqDiff as a cell Runs the official FreqDiff code (EMNLP 2026, MIT licence, github.com/AONE-NLP/FreqDiff) unchanged, with three adapters: (1) plain-PyTorch stand-ins ... |
+| `lib_core.py` | CORE: logging, files, hashing, downloads, the Hugging Face Storage Bucket, claims |
 | `lib_events.py` | EVENTS: closure-cell world model for temporal knowledge graph forecasting (ICEWS, GDELT, YAGO, WIKI) One chronological pass per dataset. Every feature of a question ... |
 | `lib_regcn.py` | strong neural cell A recurrent relational graph forecaster in plain PyTorch (no DGL), following the RE-GCN design (Li et al., SIGIR 2021): entity states evolve over ... |
 | `real_run.py` | Real-settings run of the notebook's run_dataset on one dataset, CPU (graph cell + ComplEx cell + cells + arbiter). |
@@ -57,7 +58,8 @@ One line per file, taken from its own description where it has one.
 | File | Description |
 |---|---|
 | `audit_lib.py` | Best-of-K audit of the released FreqDiff and NADEx evaluation (run log #128). The released utils_entity.py of FreqDiff (commit 0f63433), NADEx (0b19020) and DiffuTKG ... |
-| `build_audit_nb.py` | Builds notebooks/bestofk_{freqdiff,nadex}_molab.py . The event library (FreqDiff/NADEx runners, data hooks, bucket store) is copied verbatim from the consolidated ... |
+| `build_audit_nb.py` | Builds notebooks/bestofk_{freqdiff,nadex}_molab.py . event_library.py (FreqDiff/NADEx runners, data hooks, bucket store) is the code that trained the checkpoints ... |
+| `event_library.py` | CORE: logging, files, hashing, downloads, the Hugging Face Storage Bucket, claims |
 
 ## experiments/covered_questions
 
@@ -72,17 +74,18 @@ One line per file, taken from its own description where it has one.
 
 | File | Description |
 |---|---|
-| `analyse_dyhist.py` | Rule (c) of run log #222, written before any DyHist result exists. Released minus strict on the ICEWS14 test set (both directions, ties half): at least 3 MRR, and at ... |
-| `analyse_two.py` | Rules A1, A2 and B1 of run log #229, written before any run. usage: analyse_two.py ARRAYS_DIR |
+| `analyse_dyhist.py` | DyHist, seed 0: released minus strict on the ICEWS14 test set (both directions, ties half), and its share in the nine relations mirrored at >= 0.90 in the training ... |
+| `analyse_two.py` | Seed 0: DyHist on one-row ICEWS14, and LogCL on one-row ICEWS18 without same-day reverses, with its control. usage: analyse_two.py ARRAYS_DIR |
 | `build_dyhist_kaggle.py` | Kaggle version of the DyHist notebook (Kaggle, not molab). Same library as dyhist_list_molab.py. With two GPUs the two versions train at the same time, one process ... |
 | `build_dyhist_nb.py` | Builds the DyHist notebook from the tested LogCL controls notebook (bucket, claims, exact resume, report). |
 | `build_two_kaggle.py` | Two Kaggle notebooks (two notebooks that run in parallel, each using both T4s). They share one queue in the bucket: each starts with its own runs, one per GPU, and ... |
-| `common_reverse.py` | After the #229 rules were read: the same questions with the reverse kept (control) and removed. usage: common_reverse.py ARRAYS_DIR |
+| `common_reverse.py` | LogCL on one-row ICEWS18, seed 0: the same questions with the reverse kept (control) and removed. usage: common_reverse.py ARRAYS_DIR |
 | `dy.py` | DyHist (github.com/PANPANKK/DyHist, 614650d) on CPU. Authors' model, layers, decoder, graph builders and command line; added here: in-memory inputs, ties counted ... |
 | `lib_dyhist.py` | DyHist Runs the official DyHist code (Findings of EMNLP 2026, github.com/PANPANKK/DyHist, pinned commit) with its released ICEWS14 settings, twice: released : their ... |
 | `order_dy.py` |  |
 | `order_dy_seeds.py` |  |
 | `order_onerow.py` | DyHist against CognTKE on one-row ICEWS14, and on the original data over the kept questions (#233). |
+| `order_three_seeds.py` | DyHist, three seeds, against CognTKE and FreqDiff: values for Tables 14 and 15 (original, kept questions, one-row, inside and outside the nine relations). The ... |
 | `outside_nine.py` |  |
 | `t1.py` |  |
 | `t2.py` |  |
@@ -108,7 +111,6 @@ One line per file, taken from its own description where it has one.
 | `build_cogn0515_seeds.py` | Builds CognTKE ICEWS05-15 notebooks for extra seeds with a 30-epoch schedule, by patching the delivered seed-0 notebook (which ran cleanly on molab). CognTKE has no ... |
 | `build_cogn_stop20.py` | CognTKE 05-15 seeds 1, 2: stop by themselves after the authors' 20 epochs (Dec 22). FD, and so the checkpoint name, is unchanged, so the saved runs are continued. ... |
 | `build_dgl_parity_nb.py` | Builds notebooks/dgl_parity_molab.py (GPU check of the DGL / torch_scatter stand-in). Same setup and library cells as notebooks/bestofk_freqdiff_molab.py; new bucket ... |
-| `build_merged_gpu_nb.py` | One molab GPU notebook that runs 14 notebooks one after another. Each child is the exact delivered notebook, embedded as a compressed blob, written to disk and run as ... |
 | `dgl_parity.py` | Library parity of the FreqDiff test pass: our plain-PyTorch DGL / torch_scatter stand-in vs native DGL. One trained checkpoint is tested with the authors' own --test ... |
 
 ## experiments/extra_runs/pool
@@ -162,8 +164,9 @@ One line per file, taken from its own description where it has one.
 | `ana2b.py` |  |
 | `anaG.py` | Released minus strict for any list-model result file, any ICEWS set (run log #179, #183). usage: anaG.py FOLDER |
 | `anaL.py` |  |
+| `base_notebook.py` | TiRGN reproduction, seed 0: ICEWS18. Fully independent notebook. |
 | `build_cogn_onecopy.py` | CognTKE on one-copy ICEWS14, seeds 0 and 1 (run log #177): the published list-free model for the changed ranking. usage: build_cogn_onecopy.py [OUT] |
-| `build_controls.py` | Two notebooks (run log #202): third seeds, one row per event on ICEWS18, matched controls for the day's question list, and Re-Temp outside ICEWS. usage: ... |
+| `build_controls.py` | Two notebooks: third seeds, one row per event on ICEWS18, matched controls for the day's question list, and Re-Temp outside ICEWS. usage: build_controls.py ... |
 | `build_last.py` | Last list notebook (run log #183): Re-Temp one-copy seed 1, DiMNet one-copy seed 0, DiMNet seed 1, LogCL on ICEWS18 seed 0. usage: build_last.py [OUT] |
 | `build_lists.py` | Re-Temp and DiMNet with and without the day's question list (run log #173), ICEWS14, one notebook. usage: build_lists.py [OUT] |
 | `build_lists2.py` | Re-Temp and DiMNet with and without the day's question list on ICEWS18 and ICEWS05-15 (run log #179). usage: build_lists2.py [OUT] |
@@ -196,6 +199,7 @@ One line per file, taken from its own description where it has one.
 | `an.py` |  |
 | `cmp_net.py` |  |
 | `feat.cpp` | History and list features of the small network (joint.py / hist_part.py) for chosen steps, sparse. usage: feat IN.bin OUT.bin ROWS LIMIT OUT per chosen step: header ... |
+| `gains.py` | Prints the gain from the question list and the effect of the changed lists for every saved run of LogCL and Re-Temp (nan: not in this release). |
 | `keep14.sh` | usage: keep14.sh SEED ARM... ; runs the arms one after another, resuming from the checkpoint if killed |
 | `lc_logcl.py` |  |
 | `lc_test.py` | Real-data test of listcheck on trained models: Re-Temp released and strict, LogCL released and strict (ICEWS14, seed 0). |
@@ -208,11 +212,18 @@ One line per file, taken from its own description where it has one.
 | `q.sh` | one arm per line of work; arguments: ARM ; runs the sets in order |
 | `q2.sh` |  |
 | `rule_all.cpp` | The fixed untrained rule of rule_check.py on any temporal knowledge graph, exact and sparse so that it scales to millions of facts. Key of a candidate c for (s,r,?): ... |
-| `rules.py` | Pre-registered rules #202/#203 against the GPU results so far. |
 | `tr14.py` | real-data trial on CPU: Re-Temp on full ICEWS14 with one control list. usage: tr.py ARM SEED |
 | `why.py` | Where does the list's remaining gain on one-row ICEWS18 sit? LogCL and Re-Temp, seed 0, saved GPU scores. |
 | `why2.py` |  |
 | `why3.py` |  |
+
+## experiments/regcn
+
+| File | Description |
+|---|---|
+| `compare_transfir.py` | RE-GCN in TransFIR's evaluation setting beside TransFIR with and without the day's question list, from the saved per-question ranks. python ... |
+| `lib_regcn.py` | RE-GCN in TransFIR's setting Runs the official RE-GCN code (SIGIR 2021, github.com/Lee-zix/RE-GCN, pinned commit) in the evaluation setting of the TransFIR paper ... |
+| `worker.py` | Child process of the RE-GCN Kaggle notebook. `setup` tests the bucket and fetches code and data; `preflight ICEWS14/ICEWS18` checks the model on the GPU and measures ... |
 
 ## experiments/score_fusion
 
@@ -263,6 +274,21 @@ One line per file, taken from its own description where it has one.
 | `support.py` |  |
 | `tt.py` | trained LogCL (released arm, ICEWS14, seed 0), no retraining: test MRR when the names on the day's list are changed |
 
+## experiments/three_seeds
+
+| File | Description |
+|---|---|
+| `three_seeds.py` | Results with three seeds, from the saved per-question ranks: gain from the question list, its share in the nine relations, the gain on one-row data, TransFIR with the ... |
+| `worker.py` | Child process of the six seed notebooks. `setup &lt;units>` tests the bucket and writes code and data; `preflight &lt;model:data>` checks a model on the GPU and ... |
+
+## experiments/transfir
+
+| File | Description |
+|---|---|
+| `compare_list.py` | TransFIR with and without the day's question list, from the saved per-question ranks. python setup_workspace.py once, for the relation names python ... |
+| `lib_transfir.py` | TransFIR Runs the official TransFIR code (ICLR 2026, github.com/zhaodazhuang2333/TransFIR, pinned commit) with its released ICEWS14 settings. The model writes the ... |
+| `worker.py` | Child process of the TransFIR Kaggle notebook. `setup` tests the bucket and writes code, data and name vectors; `preflight own/std` checks the model on the GPU and ... |
+
 ## experiments/verification
 
 | File | Description |
@@ -297,7 +323,7 @@ One line per file, taken from its own description where it has one.
 |---|---|
 | `fig_leak.py` | Figure 1. (a) one ICEWS14 test event and the eight entities asked as hosts that day; (b) MRR reduction without the question list, by question group (seed 0). |
 | `fig_order.py` | Figure 2. List model (seed 0) minus history-only rerun (all FreqDiff seeds), with and without the list: 17 pairs. Point: mean over the rerun's seeds; bar: lowest to ... |
-| `published_order.py` | The 17 pairs of Figure 2 with the baselines' published scores in place of our reruns. Means over the seeds we trained. |
+| `fig_two.py` | Figure 3. (a) TransFIR with and without the question list beside RE-GCN, emerging entities, three-seed means with 95% day-block intervals. (b) Gain from the question ... |
 
 ## notebooks
 
@@ -353,234 +379,20 @@ One line per file, taken from its own description where it has one.
 | `nadex_seed2_molab.py` | NADEx reproduction, seed 2: ICEWS14, ICEWS18, ICEWS05-15. Fully independent notebook. |
 | `nadex_seed3_molab.py` | NADEx reproduction, seed 3: ICEWS14, ICEWS18, ICEWS05-15. Fully independent notebook. |
 | `reciprocal_bayes_molab.py` | Reciprocal Bayes forecasting (CPU): does the reverse route P(s / o, r^-1) add to the 4-seed ensemble? |
+| `regcn_kaggle.ipynb` | RE-GCN (SIGIR 2021), official code, in the evaluation setting of TransFIR (ICLR 2026) |
+| `seeds_1_dyhist_kaggle.ipynb` | DyHist: two more seeds on ICEWS14, original and one row per event |
+| `seeds_2_retemp_logcl_kaggle.ipynb` | Re-Temp and LogCL: GDELT and the missing one-row seeds |
+| `seeds_3_logcl_icews18_kaggle.ipynb` | LogCL: two more seeds on ICEWS18 with one row per event |
+| `seeds_4_transfir_seed1_kaggle.ipynb` | TransFIR on ICEWS18: seed 1 |
+| `seeds_5_transfir_seed2_kaggle.ipynb` | TransFIR on ICEWS18: seed 2 |
+| `seeds_6_transfir_one_row_kaggle.ipynb` | TransFIR with one row per event: the remaining runs |
+| `seeds_7_logcl_reverse_seed1_kaggle.ipynb` | LogCL without same-day reverse events, and its control: seed 1 |
+| `seeds_8_logcl_reverse_seed2_kaggle.ipynb` | LogCL without same-day reverse events, and its control: seed 2 |
+| `transfir_icews18_kaggle.ipynb` | TransFIR (ICLR 2026) on ICEWS18, with and without the day's question list |
+| `transfir_list_kaggle_1of2.ipynb` | TransFIR (ICLR 2026) on ICEWS14, with and without the day's question list: notebook 1 of 2 |
+| `transfir_list_kaggle_2of2.ipynb` | TransFIR (ICLR 2026) on ICEWS14, with and without the day's question list: notebook 2 of 2 |
+| `transfir_own_icews18_kaggle.ipynb` | TransFIR (ICLR 2026) on ICEWS18, authors' own setting, with and without the day's question list |
+| `transfir_own_icews18_seeds_kaggle.ipynb` | TransFIR (ICLR 2026) on ICEWS18, authors' own setting: seeds 1 and 2, with and without the day's question list |
+| `transfir_own_seeds_kaggle.ipynb` | TransFIR (ICLR 2026) on ICEWS14, authors' own setting: seeds 1 and 2, with and without the day's question list |
+| `transfir_seeds_kaggle.ipynb` | TransFIR (ICLR 2026) on ICEWS14: seeds 1 and 2, with and without the day's question list |
 | `witness_process_molab.py` | Witness process screening (CPU): does one fitted generative process predict the witness-level laws, and does it add to the 4-seed ensemble? |
-
-## not_in_paper/age_regularity
-
-| File | Description |
-|---|---|
-| `age_all.py` | Witness-age curve m3(age) on all six benchmarks, full closure learner (closure_events run, per-question test RR). |
-| `age_conf.py` | Confound check: is the age slope a count effect? Slope of RR on log2(age) within strata of prior repeat count. |
-| `age_law.py` | Witness-age law (#110). Fit m3(age): mean reciprocal rank of W3 questions as a function of the age of the most recent same-triple witness, on ICEWS05-15 (10 years of ... |
-| `dual.py` | Dual-horizon cells (#109). Base features read only the last `horizon` days of history (as the plain benchmark sees ~1 year), so they keep their calibration; new ... |
-| `law_baselines.py` | Do Law A and the age law (Law R) hold for FreqDiff and CognTKE too? Per-question test RR of each model, joined on (s, r, o, t); witness level, W3 age and prior repeat ... |
-| `lawr_cond.py` | Regularity A / Regularity R measurements for any dataset and any set of per-question test RR arrays. For each test question (s, r, ?, t) (with inverses, test sorted ... |
-| `logit_law.py` |  |
-| `patch_lh.py` | Patches for the long-history experiment, applied to the closure-seeds notebook text (each must match once). |
-| `quick_ablation.py` | Quick local measurement: closure learner (cells + ranker only; neural and graph cells off, to fit a CPU) on ICEWS14 vs ICEWS14-LH. Same config, same seed, same ... |
-| `quick_arr.py` | Quick local measurement: closure learner (cells + ranker only; neural and graph cells off, to fit a CPU) on ICEWS14 vs ICEWS14-LH. Same config, same seed, same ... |
-| `quick_dh.py` | Quick local measurement: closure learner (cells + ranker only; neural and graph cells off, to fit a CPU) on ICEWS14 vs ICEWS14-LH. Same config, same seed, same ... |
-| `run_0515.py` |  |
-| `run_1418.py` |  |
-| `run_g.py` |  |
-| `wg.py` |  |
-
-## not_in_paper/all_in_one
-
-| File | Description |
-|---|---|
-| `build_full_nb.py` | Builds icml2027_full_molab.py: one marimo notebook holding the code of every notebook that produced the paper's results (closure learner seeds on 6 datasets, seed ... |
-| `merge_lib.py` | Builds the one library of the consolidated notebook from the libraries of the notebooks that ran. base = CognTKE 05-15 notebook library (newest; contains the closure ... |
-
-## not_in_paper/answer_prices
-
-| File | Description |
-|---|---|
-| `build_mc_nb.py` | Builds not_in_paper/notebooks/market_clearing_molab.py . |
-| `mc_lib.py` | Market-clearing answer prices for TKG forecasting (run log #130). Every question of a day is a buyer that takes exactly one answer; every entity is a seller whose ... |
-
-## not_in_paper/best_of_k_bound
-
-| File | Description |
-|---|---|
-| `selbound.py` | Distribution-free version of the best-of-K selection bound . For ANY K identically distributed day scores with mean mu_d and sd sigma_d, whatever their dependence, ... |
-| `selbound_0515.py` |  |
-| `selbound_boot.py` | Distribution-free K-needed bound with sigma_d's 95% upper limit from (a) the chi-square(19) normal-theory limit (as in the paper) and (b) a nonparametric bootstrap ... |
-
-## not_in_paper/chess_validation
-
-| File | Description |
-|---|---|
-| `cl_test.py` |  |
-| `timing.py` |  |
-| `validate.py` | Validates the candidate-test instruments on the offline chess stand-in: (a) NULL errors (random, unrelated to any feature) must not pass; (b) PLANTED errors (made to ... |
-
-## not_in_paper/completion_copies
-
-| File | Description |
-|---|---|
-| `copyleak.py` | Second copies of test facts in temporal KG COMPLETION benchmarks (run log #167). Own implementations; CPU. usage: copyleak.py DATADIR MODEL ARM SEED OUT MODEL: ... |
-
-## not_in_paper/early_pilots
-
-| File | Description |
-|---|---|
-| `arccl.py` | Closure learner probe on real ARC-AGI-1 tasks: per-pixel quotient cells, alive iff deterministic over all demo pairs and covering every test key; prediction by ... |
-| `arccl2.py` | Closure learner probe on real ARC-AGI-1 tasks: per-pixel quotient cells, alive iff deterministic over all demo pairs and covering every test key; prediction by ... |
-| `diag.py` |  |
-| `emb.py` | Static ComplEx (1-N, reciprocal relations) on training facts only; saves entity/relation embeddings for the ranker. |
-| `emb_cut.py` | Static ComplEx (1-N, reciprocal relations) on training facts only; saves entity/relation embeddings for the ranker. |
-| `hdfs_k.py` | Diagnostic landscape: allowed = witnessed nexts of the last-k suffix (back off to shorter if unseen); also variants |
-| `len2.py` | Adds length-2 temporal rule cells r1(s,x,t1), r2(x,o,t2) -> rh(s,o,t), t1,t2 &lt; t, to the length-1 model. |
-| `len2b.py` | Adds length-2 temporal rule cells r1(s,x,t1), r2(x,o,t2) -> rh(s,o,t), t1,t2 &lt; t, to the length-1 model. |
-| `orbit.py` | Orbit closure for unseen pairs: s' in the behavioural orbit of s (shared (r,o) history before t, Jaccard) donates its (rh, o) facts. Combined lexicographically under ... |
-| `probe.py` | Temporal KG forecasting probe (ICEWS, extrapolation, time-aware filtered MRR). Length-1 temporal rule cells rb(s,o,t') -> rh(s,o,t), noisy-or with recency decay; ... |
-| `ranker2.py` | Scalable learned closure ranker: one chronological pass; abstract (name-quotient) cells kept as incremental counters; expensive features computed on the candidate set ... |
-| `ranker3.py` | Scalable learned closure ranker: one chronological pass; abstract (name-quotient) cells kept as incremental counters; expensive features computed on the candidate set ... |
-| `ranker4.py` | Scalable learned closure ranker: one chronological pass; abstract (name-quotient) cells kept as incremental counters; expensive features computed on the candidate set ... |
-| `run_hdfs.py` |  |
-| `run_process.py` |  |
-| `sel.py` | Selective prediction (risk-coverage) on real process logs: closure learner's alive-cell confidence vs LSTM max-softmax vs back-off n-gram count confidence. Also ... |
-| `seqcl.py` | Closure learner for event sequences (business processes, system logs). No domain knowledge: events are labels. |
-| `smoke0_witness_closure_cpu.py` | Smoke test 0 (CPU, synthetic behaviour policy; NOT real data). Purpose: (1) measure python-chess throughput for move/pattern extraction, (2) check the witness-closure ... |
-| `smoke1_practical_cpu.py` | Smoke test 1 (CPU, synthetic behaviour policy; NOT real data). (a) coverage curves per granularity: actual (averaged over game orders) vs move-level and game-level ... |
-| `smoke1b_curation_noleak.py` | Smoke 1b: curation without leakage. Games are selected using a SELECTION sample of random-play positions, and coverage is scored on a disjoint EVALUATION sample. ... |
-| `smoke2_symmetry_clauses.py` | Smoke test 2 (CPU, synthetic behaviour policy; NOT real data). Question: when a learner uses the translation symmetry (G2: piece, dx, dy, flags) to judge legality, ... |
-| `smoke3_new_laws.py` | Smoke 3: numerical checks of the three new laws (#36-#38). CPU, seconds. A shifted witness-tail scaling law: uncovered test mass ~ n^-(gamma - 1/a) B symmetry ... |
-| `smoke4_candidates.py` | Smoke 4: first toy checks of candidate inventions 1 (generative closure) and 3 (orbit-collision symmetry discovery). CPU only, seconds. Writes ... |
-| `smoke5_candidates.py` | Smoke 5: toy checks of candidate 2 (witness rank) and candidate 7 (tropical bottleneck law). CPU, about a minute. |
-| `smoke6_popper.py` | Smoke 6: Popper cells / rule-plus-exception memory against a small transformer and a count back-off, Law B world. World: C cells x P patterns; each cell has a rule ... |
-| `unseen.py` | What predicts never-seen pairs? Diagnostic scorers on ICEWS14 test, restricted to unseen-pair queries: pop_rh: objects of relation rh in the last W timestamps; ... |
-| `unseen2.py` | Name-quotient cells for never-seen pairs: an entity name "Role_(Country)" or "Country" gives two quotients, country(e) and role(e). Cell (country-relation): did ... |
-| `verify_probe.py` | Verifier-power probe: for each same-shape task, alive cells give constraints on the test pixels they cover. Measure task-level partial coverage, pixel coverage, and ... |
-
-## not_in_paper/figures
-
-| File | Description |
-|---|---|
-| `binvals.py` |  |
-| `fig_all18.py` |  |
-| `fig_capacity.py` |  |
-| `fig_onepage.py` |  |
-| `fig_pairs.py` |  |
-| `fig_qlist_first_version.py` | Main figures for the question-list finding. fig_leak.pdf : left, one real mirrored test event; right, loss when the list is removed, by question type (95% day ... |
-| `pairs3.py` |  |
-| `pdp.py` |  |
-| `pdp2d.py` |  |
-| `pdp2d_top.py` |  |
-| `pdp_core.py` |  |
-
-## not_in_paper/more_baselines
-
-| File | Description |
-|---|---|
-| `build_recurrency_nb.py` | Builds not_in_paper/notebooks/recurrency_baseline_molab.py: the Recurrency baseline of Gastinger et al. (IJCAI 2024, "History repeats itself"), from the authors' ... |
-| `build_tirgn_es.py` | Early-stopping versions of the 9 TiRGN notebooks (Dec 22). TiRGN's main.py trains 500 epochs with no early stop; measured on molab that is ~12.5 min/epoch on ... |
-| `build_tirgn_nb.py` | Builds one TiRGN reproduction notebook (one seed, one group of datasets) from the delivered CognTKE notebook's infrastructure (bucket, claims, exact-resume ... |
-| `lib_tirgn.py` |  |
-
-## not_in_paper/no_neural_generator
-
-| File | Description |
-|---|---|
-| `build_noneural_gen_nb.py` | Fully neural-free pipeline : the final-configuration ablation notebook with the two neural models switched OFF everywhere: no ComplEx and no graph forecaster in the ... |
-| `build_noneural_kaggle_nb.py` | Kaggle (CPU) version of the neural-free candidate-generator notebook, seed S. The molab notebook exported to .ipynb in topological order, marimo display calls ... |
-
-## not_in_paper/notebooks
-
-| File | Description |
-|---|---|
-| `closure_ensemble_yw_molab.py` | Closure learner: 4-seed ensemble and newcomer layer on YAGO and WIKI. |
-| `closure_noneural_gen_kaggle_seed0.ipynb` | Closure learner without any neural model, seed 0 — Kaggle version |
-| `closure_noneural_gen_kaggle_seed1.ipynb` | Closure learner without any neural model, seed 1 — Kaggle version |
-| `closure_noneural_gen_kaggle_seed2.ipynb` | Closure learner without any neural model, seed 2 — Kaggle version |
-| `closure_noneural_gen_kaggle_seed3.ipynb` | Closure learner without any neural model, seed 3 — Kaggle version |
-| `closure_noneural_gen_seed0_molab.py` | Closure learner WITHOUT any neural model, one seed, six datasets. |
-| `closure_noneural_gen_seed1_molab.py` | Closure learner WITHOUT any neural model, one seed, six datasets. |
-| `closure_noneural_gen_seed2_molab.py` | Closure learner WITHOUT any neural model, one seed, six datasets. |
-| `closure_noneural_gen_seed3_molab.py` | Closure learner WITHOUT any neural model, one seed, six datasets. |
-| `closure_tgb_smallpedia_seed0_molab.py` | Closure learner on TGB 2.0 tkgl-smallpedia, one seed. |
-| `closure_tgb_smallpedia_seed1_molab.py` | Closure learner on TGB 2.0 tkgl-smallpedia, one seed. |
-| `closure_tgb_smallpedia_seed2_molab.py` | Closure learner on TGB 2.0 tkgl-smallpedia, one seed. |
-| `closure_tgb_smallpedia_seed3_molab.py` | Closure learner on TGB 2.0 tkgl-smallpedia, one seed. |
-| `export_true_results_cell.py` | ICML 2027 study: download every real result from the Hugging Face bucket and pack it into one zip. Standalone: paste into a NEW molab notebook as one cell and run. ... |
-| `icml2027_full_molab.py` | Witness levels and the closure learner (ICML 2027): the complete study in one notebook. |
-| `logcl_part2_first_version_molab.py` | LogCL part 2: one row per event, and a second seed, ICEWS14. Fully independent notebook. |
-| `recurrency_baseline_molab.py` |  |
-| `tirgn_i0515_seed0_es_molab.py` | TiRGN reproduction, seed 0: ICEWS05-15. Fully independent notebook. |
-| `tirgn_i0515_seed0_molab.py` | TiRGN reproduction, seed 0: ICEWS05-15. Fully independent notebook. |
-| `tirgn_i0515_seed1_es_molab.py` | TiRGN reproduction, seed 1: ICEWS05-15. Fully independent notebook. |
-| `tirgn_i0515_seed1_molab.py` | TiRGN reproduction, seed 1: ICEWS05-15. Fully independent notebook. |
-| `tirgn_i0515_seed2_es_molab.py` | TiRGN reproduction, seed 2: ICEWS05-15. Fully independent notebook. |
-| `tirgn_i0515_seed2_molab.py` | TiRGN reproduction, seed 2: ICEWS05-15. Fully independent notebook. |
-| `tirgn_i18_seed0_es_molab.py` | TiRGN reproduction, seed 0: ICEWS18. Fully independent notebook. |
-| `tirgn_i18_seed0_molab.py` | TiRGN reproduction, seed 0: ICEWS18. Fully independent notebook. |
-| `tirgn_i18_seed1_es_molab.py` | TiRGN reproduction, seed 1: ICEWS18. Fully independent notebook. |
-| `tirgn_i18_seed1_molab.py` | TiRGN reproduction, seed 1: ICEWS18. Fully independent notebook. |
-| `tirgn_i18_seed2_es_molab.py` | TiRGN reproduction, seed 2: ICEWS18. Fully independent notebook. |
-| `tirgn_i18_seed2_molab.py` | TiRGN reproduction, seed 2: ICEWS18. Fully independent notebook. |
-| `tirgn_small_seed0_es_molab.py` | TiRGN reproduction, seed 0: ICEWS14, YAGO, WIKI. Fully independent notebook. |
-| `tirgn_small_seed0_molab.py` | TiRGN reproduction, seed 0: ICEWS14, YAGO, WIKI. Fully independent notebook. |
-| `tirgn_small_seed1_es_molab.py` | TiRGN reproduction, seed 1: ICEWS14, YAGO, WIKI. Fully independent notebook. |
-| `tirgn_small_seed1_molab.py` | TiRGN reproduction, seed 1: ICEWS14, YAGO, WIKI. Fully independent notebook. |
-| `tirgn_small_seed2_es_molab.py` | TiRGN reproduction, seed 2: ICEWS14, YAGO, WIKI. Fully independent notebook. |
-| `tirgn_small_seed2_molab.py` | TiRGN reproduction, seed 2: ICEWS14, YAGO, WIKI. Fully independent notebook. |
-| `wide_yago_wiki_molab.py` | Seed study on YAGO and WIKI: our closure learner. Fully independent notebook. |
-| `witness_closure_molab.py` | Witness closure on real data: what can a world model learn from watching? |
-| `witness_law_molab.py` | Witness law: witness levels of every test question and per-level MRR of each model. CPU only, no training. |
-| `witness_transfer_kaggle.ipynb` | Witness transfer — Kaggle version |
-| `witness_transfer_kaggle_seed1.ipynb` | Witness transfer — Kaggle version, seed 1 |
-| `witness_transfer_kaggle_seed2.ipynb` | Witness transfer — Kaggle version, seed 2 |
-| `witness_transfer_molab.py` | Witness transfer (CPU): single-source and leave-one-graph-out rankers, per-graph channel weights, capacity test. |
-| `witness_transfer_seed1_molab.py` | Witness transfer (CPU): single-source and leave-one-graph-out rankers, per-graph channel weights, capacity test. Seed 1 replicate. |
-| `witness_transfer_seed2_molab.py` | Witness transfer (CPU): single-source and leave-one-graph-out rankers, per-graph channel weights, capacity test. Seed 2 replicate. |
-
-## not_in_paper/notebooks/chess_src
-
-| File | Description |
-|---|---|
-| `build_nb.py` | Assembles the single molab notebook from the tested library modules. |
-| `lib_analysis.py` | ANALYSIS UNITS: every hypothesis test of one system, with a sweep over sizes, seeds, test sets and model sizes, and a rule-based diagnosis of every result (each rule ... |
-| `lib_candidates.py` | CANDIDATE MECHANISMS ON REAL DATA (round 2). One unit per system, after its main analysis, using the same logs and the same trained models. Every test has a ... |
-| `lib_chem.py` | DOMAIN 4: CHEMISTRY. USPTO-MIT (479k real, atom-mapped patent reactions; Jin et al. 2017). Item = one reaction: reactants+reagents (input) -> major product (outcome). ... |
-| `lib_chess.py` | DOMAIN 1: CHESS (Lichess, CC0) - the exact-law microscope. Standard chess and 8 variants. Item = one move (s, a, s'). Block = one game. Patterns G1 square / G2 ... |
-| `lib_closure.py` | THE CLOSURE LEARNER (the method of the paper). A neurosymbolic world model that predicts the next state by deriving it from witnessed transitions, and hands to the ... |
-| `lib_core.py` | CORE: logging, files, hashing, downloads, the Hugging Face Storage Bucket, claims |
-| `lib_domains.py` | DOMAIN ADAPTERS: one interface for the four domains, so every hypothesis test is the same code. load(ctx, system) -> DS with pool / tests / sel (patterns, blocks, ... |
-| `lib_env.py` | DOMAINS 2 and 3: ENVIRONMENT. Rivers (Caravan: CAMELS-US + CAMELS-GB, daily rainfall-runoff) and air (Beijing 12-station hourly PM2.5). Item = one forecast (unit u, ... |
-| `lib_models.py` | MODELS AND THE TRAINER (torch). Chess transition transformer, environmental LSTM, reaction seq2seq. One resumable trainer for all: AdamW, warm-up + cosine, bf16 ... |
-| `lib_report.py` | SCOREBOARD: every hypothesis x system, the domain-level verdicts, unit status, failures with their diagnosis, and the time projection measured by the smoke stage. ... |
-| `lib_stats.py` | STATISTICS ENGINE: coverage (H1), witness regressions (H2, H2c), gap (H3), error detection (H9), curation (H7), deletion effects (H2b), multiple testing, and the ... |
-| `lib_units.py` | THE WORK PLAN AND THE RUNNER. Everything the notebook does is a named "unit" with dependencies: data -> smoke -> training grid -> analysis -> deletion -> curation -> ... |
-| `make_inputs.py` | Offline stand-ins for the notebook test (the real hosts are not reachable from this sandbox). Chess: random legal games in real PGN (standard, atomic). Rivers: ... |
-
-## not_in_paper/prediction_sets
-
-| File | Description |
-|---|---|
-| `dl_fallback.sh` |  |
-| `fallback.py` | Fallback ordering for questions whose answer is outside every seed's candidate list (#117): non-candidates are ranked after all candidates by popularity of the entity ... |
-| `recent.py` | Time shift check: calibrate each witness cell on the most recent fraction of valid days only (#118). |
-| `wsets.py` | Witness-conditioned conformal prediction sets (#115). Calibrate on valid, evaluate on test. Rank R = 1/RR from our final per-question scores (ties half; RR = 0 -> not ... |
-
-## not_in_paper/prediction_sets_v2
-
-| File | Description |
-|---|---|
-| `implementable.py` | Implementable witness-conditioned prediction sets (correction of #115-#119). The earlier evaluation used q_hat of the TRUE answer's level as the set size, which is ... |
-| `run_impl_all.sh` |  |
-
-## not_in_paper/reference_model_checks
-
-| File | Description |
-|---|---|
-| `recall_level.py` |  |
-| `stack_control.py` | Fair stacking control (ICEWS14). One candidate set and one cell set (witness-transfer cells, RAW + UF) for every stacker. LambdaRank (200 trees, 63 leaves) fitted on ... |
-
-## not_in_paper/tgb_smallpedia
-
-| File | Description |
-|---|---|
-| `build_tgb_smallpedia_nb.py` | Closure learner on TGB 2.0 tkgl-smallpedia (a modern large-scale benchmark). Built from notebooks/closure_ablation_seed{k}_molab.py: identical final configuration and ... |
-
-## not_in_paper/transfer
-
-| File | Description |
-|---|---|
-| `build_kaggle_nb.py` | Kaggle version of the witness-transfer notebook: the marimo notebook exported to .ipynb (topological order), with the marimo display calls replaced by IPython ones ... |
-| `build_wt_kaggle_seed.py` | Seed-k copies of the Kaggle witness-transfer notebook (for the 3-seed Table 8). Everything is identical to the seed-0 notebook that ran on Kaggle, except CFG['seed'] ... |
-| `build_wt_molab_seed.py` | Seed-k copies of the molab witness-transfer notebook (3-seed Table 8). Identical to not_in_paper/notebooks/witness_transfer_molab.py (the source the Kaggle seed-0 run ... |
-| `build_wt_nb.py` | Builds not_in_paper/notebooks/witness_transfer_molab.py . |
-| `build_wt_nb_v1_backup.py` | Builds not_in_paper/notebooks/witness_transfer_molab.py . |
-| `wt_lib.py` | Witness transfer (WT): one ranker over entity-agnostic witness cells, trained on a SOURCE graph and applied unchanged to every other graph. Nothing is fitted on a ... |
-| `wt_lib_v1_backup.py` | Witness transfer (WT): one ranker over entity-agnostic witness cells, trained on a SOURCE graph and applied unchanged to every other graph. Nothing is fitted on a ... |

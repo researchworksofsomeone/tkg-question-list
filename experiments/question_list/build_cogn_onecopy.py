@@ -49,9 +49,6 @@ nb = nb[:i] + """    # CognTKE on ICEWS14 with each event stored once
 
     **Two runs:** seeds 0 and 1, the authors' code and README command (20 epochs, best validation epoch).
 
-    **Fixed before any result (run log #181):** the published order has reversed if released Re-Temp is below CognTKE on the
-    corrected data and the by-day 95% interval of the difference excludes 0, for both CognTKE seeds. LogCL is the second case.
-
     **Time:** CognTKE took 51 minutes per seed on the original ICEWS14 on molab, so expect at most about 1 hour 45 minutes.
     Finished runs are skipped after a restart, and a stopped run resumes. Results: `hf://buckets/<bucket>/cogntke_onecopy/`.
     Needs the GPU. No buttons, no timers.

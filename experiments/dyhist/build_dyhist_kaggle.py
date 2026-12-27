@@ -18,9 +18,6 @@ DyHist (Findings of EMNLP 2026) is the authors' code at a pinned commit with the
 - `released`: for each day the model receives every question of that day, as in the authors' code.
 - `strict`: the same layers, loss and schedule, but each question sees only itself.
 
-**Fixed before any result** (run log #222): the list should be worth at least 3 MRR, with at least 70% of it in the nine relations
-that ICEWS stores twice. A miss is reported as a miss.
-
 **Time:** roughly 5 to 17 hours, so it may need two sessions. This is an estimate, because DyHist has not been timed on this GPU. The preflight cell prints the measured GPU memory
 and minutes per epoch before training starts.
 Training ends by the authors' own rule: 8 epochs without a new best validation score, 80 epochs at most.

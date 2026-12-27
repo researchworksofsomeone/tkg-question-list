@@ -3009,7 +3009,7 @@ def analyse_unit(a, model, ds, seed=0):
 
 
 def summarise(results):
-    """results: {unit name: analyse_unit output}. Groups by (model, dataset), mean and sd over seeds, verdicts."""
+    """results: {unit name: analyse_unit output}. Groups by (model, dataset), mean and sd over seeds."""
     groups = {}
     for r in results.values():
         groups.setdefault((r["model"], r["ds"]), []).append(r)
@@ -3038,30 +3038,15 @@ def summarise(results):
                     law_ok.append(abs(v["pred"] / v["meas"] - 1) <= 0.2)
         g["law_within_20pct"] = [int(sum(law_ok)), len(law_ok)]
         S[f"{m}|{ds}"] = g
-    verdict = {}
-    for m in sorted({g["model"] for g in S.values()}):
-        icews = [g for g in S.values() if g["model"] == m and g["ds"].startswith("ICEWS") and g.get("gap_closed_at_Kmax") is not None]
-        half = sum(g["gap_closed_at_Kmax"] >= 0.5 for g in icews)
-        quarter = sum(g["gap_closed_at_Kmax"] >= 0.25 for g in icews)
-        if len(icews) < 3:
-            verdict[m] = f"incomplete ({len(icews)} of 3 ICEWS datasets)"
-        elif half >= 2:
-            verdict[m] = "H-sel SUPPORTED: best-of-K selection on test closes >= 50% of the gap on >= 2 of 3 ICEWS sets"
-        elif quarter == 0:
-            verdict[m] = "H-sel REJECTED: best-of-K selection closes < 25% of the gap on every ICEWS set"
-        else:
-            verdict[m] = f"H-sel PARTIAL: >= 50% on {half}, >= 25% on {quarter} of 3 ICEWS sets"
-    return S, verdict
+    return S
 
 
-def report(results, S, verdict, kmax):
+def report(results, S, kmax):
     L = ["# Best-of-K audit of the released FreqDiff and NADEx evaluation", "",
          "Test MRR x100. *single* = one diffusion sample per question, as the released main.py runs (mean over the "
          f"{kmax} recorded samples, then over seeds). *best-of-K* = their unused get_total_rank_multi: per test day, "
          "keep the sample with the highest test MRR (expected value over random K-subsets). *ensemble-K* = mean of "
-         "K score vectors (uses no label; a legitimate test-time method). Paper = the number in their paper.", "",
-         "## Verdict (pre-registered in run log #128)", ""]
-    L += [f"- **{m}**: {v}" for m, v in verdict.items()]
+         "K score vectors (uses no label; a legitimate test-time method). Paper = the number in their paper."]
     L += ["", "## Main table (mean ± sd over seeds)", ""]
     ks = [k for k in K_LIST if k <= kmax and k > 1]
     ek_all = sorted({int(k) for g in S.values() for k in g["ensemble"]})

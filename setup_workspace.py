@@ -38,8 +38,8 @@ def rescored(name, dst):
 
 
 def results():
-    for f in glob.glob("results/list_models/*"):      # listmodels2 -> liveM, listmodels3 -> liveN
-        copy(f, f"work/lcl/{'liveM' if 'listmodels2__' in f else 'liveN'}/{os.path.basename(f)}")
+    for f in glob.glob("results/list_models/*"):      # listmodels -> liveL, listmodels2 -> liveM, listmodels3 -> liveN
+        copy(f, f"work/lcl/{'liveL' if 'listmodels__' in f else 'liveM' if 'listmodels2__' in f else 'liveN'}/{os.path.basename(f)}")
     for f in glob.glob("results/list_controls/listcontrols_*"):
         copy(f, "work/gpu/" + os.path.basename(f))
     for arm in ("released", "strict"):

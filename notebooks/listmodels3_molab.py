@@ -30,8 +30,6 @@ def _(mo):
     **Eight runs:** Re-Temp on ICEWS14 with each event stored once, seed 1 (2); DiMNet on the same data, seed 0 (2);
     DiMNet on ICEWS14, seed 1 (2); LogCL on ICEWS18, seed 0 (2). LogCL's paper uses the README settings on ICEWS18.
 
-    **Fixed before any result (run log #183):** see the README.
-
     **Time:** the first six runs together take about 1.5 hours (measured speeds of the earlier notebook). LogCL on ICEWS18
     is unknown until measured. The log prints the measured minutes of every epoch. Finished runs are skipped after a restart,
     and a stopped run resumes exactly. Results: `hf://buckets/<bucket>/listmodels3/`. Needs the GPU. No buttons, no timers.

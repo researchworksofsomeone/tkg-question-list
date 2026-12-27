@@ -20,7 +20,7 @@ def rates(tr,NR):
     best=np.zeros(NR)
     for (r,y),h in hit.items(): best[r]=max(best[r],h/c[r])
     return c,best,any_/np.maximum(c,1)
-print('== RULES 1,3,4,5,6 (MRR recomputed from ranks)')
+print('== Seeds, changed lists and other data (MRR recomputed from ranks)')
 for d in ('orig','i18'):
     for s in (0,1,2):
         a,b=mrr(f'retemp_{d}_released_seed{s}'),mrr(f'retemp_{d}_strict_seed{s}')
@@ -32,7 +32,7 @@ for d in ('orig','i18'):
             for v in (f'logcl_{d}_{nm}_seed{s}',f'logcl_{nm}_seed{s}' if d=='orig' else ''):
                 if v and (m:=mrr(v)) is not None: print('LogCL',v,round(m,2))
 print('Re-Temp wiki',mrr('retemp_wiki_released_seed0')-mrr('retemp_wiki_strict_seed0'),'gdelt with list',mrr('retemp_gdelt_released_seed0'))
-print('== RULE 2 and splits, ICEWS18')
+print('== One row per event and splits, ICEWS18')
 tr=rows(D+'ICEWS18/train.txt'); c,best,anyr=rates(tr,256); nine=np.flatnonzero((best>=.9)&(c>=20)); half=np.flatnonzero((best>=.5)&(c>=20)&(best<.9)); half_any=np.flatnonzero((anyr>=.5)&(c>=20)&~np.isin(np.arange(256),nine)); print('nine',nine,'0.5-0.9:',half,'any-relation reverse>=0.5, not nine:',len(half_any))
 names=[l.split('\t')[0] for l in open(D+'ICEWS18/relation2id.txt',encoding='utf-8')]
 def srev(q):

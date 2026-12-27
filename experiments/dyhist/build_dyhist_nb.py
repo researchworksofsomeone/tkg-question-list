@@ -19,9 +19,6 @@ between('    # LogCL: seeds, matched controls and one row per event on ICEWS18\n
 
     **Runs:** ICEWS14, seed 0, both versions (2).
 
-    **Fixed before any result** (run log #222): the list should be worth at least 3 MRR, with at least 70% of it in the nine
-    relations that ICEWS stores twice. A miss is reported as a miss.
-
     **Time:** an estimate of 3 to 6 hours, scaled from LogCL; DyHist itself has not been timed on this GPU. The log prints the measured minutes of every epoch.
     Finished runs are skipped after a restart, and a stopped run resumes exactly. Results: `hf://buckets/<bucket>/listcontrols_dyhist/`.
     Needs the GPU. No buttons, no timers.

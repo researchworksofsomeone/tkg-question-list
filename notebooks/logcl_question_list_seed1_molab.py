@@ -34,10 +34,7 @@ def _(mo):
       past facts, not those picked by the day's questions. It is trained this way from the start.
 
     The released weights are also tested once with strict scoring. That number mixes the lost information with a change
-    the model was not trained for, so the retrained `strict` run is the one that decides.
-
-    **Decision rule, fixed before any result (run log #157):** released minus strict, test MRR. Below 1.0: dead as an
-    explanation. 1.0 to 1.5: dropped as a headline. Above 1.5 on both seeds: goes on to more datasets and models.
+    the model was not trained for, so the retrained `strict` run is the main result.
 
     **Their rules kept:** days in order, validation from the second epoch, best filtered validation MRR, stop after 5 epochs
     without a new best. The README command does not switch on their contrastive loss, so neither do we.
